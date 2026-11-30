@@ -80,7 +80,7 @@ export default function NowPage() {
           </Status>
         </Item>
 
-        <Item title="Lumen" details="Swift, SwiftUI, macOS">
+        <Item title="Meridian" details="Swift, SwiftUI, macOS">
           <p>
             A native Mac app that puts my workday in one window: the calendar,
             reminders, code reviews and what my agents are waiting on, ranked
