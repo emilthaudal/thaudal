@@ -138,7 +138,7 @@ export function ZoomImage({
   const onOpen = () => {
     const all = thumbs()
     const thumb = all.find((el) => el.offsetParent !== null)
-    setShown(Math.max(0, thumb ? all.indexOf(thumb) : 0))
+    setShown(thumb ? all.indexOf(thumb) : 0)
     setPlaceholder(
       thumb instanceof HTMLVideoElement
         ? thumb.poster
@@ -177,7 +177,7 @@ export function ZoomImage({
 
       {open && (
         // A click anywhere closes, as a convenience; keyboard users have
-        // Escape (the dialog's cancel) and the focused close button.
+        // Escape (the dialog's cancel) and the close button.
         // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
         <dialog
           ref={dialogRef}
@@ -207,7 +207,8 @@ export function ZoomImage({
                     src={v.clip.src}
                     poster={v.clip.poster}
                     aria-label={alt}
-                    autoPlay
+                    // Like the inline loop: no autoplay for reduced motion.
+                    autoPlay={!reduced()}
                     muted
                     loop
                     playsInline
