@@ -47,10 +47,15 @@ export function ZoomImage({
   variants,
   alt,
   frame,
+  children,
 }: {
   variants: Variant[]
   alt: string
   frame: string
+  // Inline content that replaces the default thumbnails, for media that plays
+  // by its own rules (the Prism film). One img or video per variant, in the
+  // same order, so the one showing is the one that opens.
+  children?: React.ReactNode
 }) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -157,7 +162,7 @@ export function ZoomImage({
           aria-haspopup="dialog"
           className="block w-full cursor-zoom-in"
         >
-          {variants.map((v) =>
+          {children ?? variants.map((v) =>
             "clip" in v ? (
               <LoopVideo key={key(v)} label={alt} className={v.className} {...v.clip} />
             ) : (

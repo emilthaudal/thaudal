@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { ZoomImage, type Variant } from "@/components/lightbox"
 
 // Prism's motion, filmed from the real Mac app at 2x while a script plays on
 // the made-up README fixture: a report arrives, a decision opens, one key
 // answers it. Under the film, one bar per moment; a bar fills while its moment
-// plays, and a click on it jumps there. Loads and plays only while on screen,
+// plays, and a click on it jumps there. A click on the picture opens it enlarged. Loads and plays only while on screen,
 // and not by itself for people who ask for reduced motion.
 
 const width = 2640
@@ -23,6 +24,12 @@ const film = {
     poster: "/projects/prism-demo-dark-poster.webp",
   },
 }
+
+// The film as lightbox variants: a click on the picture opens it enlarged.
+const variants: Variant[] = [
+  { clip: { ...film.light, width, height }, className: "dark:hidden" },
+  { clip: { ...film.dark, width, height }, className: "hidden dark:block" },
+]
 
 // Seconds into the film; each starts just before its change does.
 const moments = [
@@ -214,7 +221,7 @@ export function PrismDemo({
 
   return (
     <figure className={className}>
-      <div className={frame}>
+      <ZoomImage variants={variants} alt={alt} frame={frame}>
         <video
           ref={lightRef}
           data-src={film.light.src}
@@ -231,7 +238,7 @@ export function PrismDemo({
           muted
           {...shared}
         />
-      </div>
+      </ZoomImage>
 
       <figcaption className={cn("mt-3", !compact && "sm:min-h-[4.75rem]")}>
         <ol className="grid grid-cols-6 gap-1.5">
