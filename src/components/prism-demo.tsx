@@ -7,7 +7,7 @@ import { ZoomImage, type Variant } from "@/components/lightbox"
 // Prism's motion, filmed from the real Mac app at 2x while a script plays on
 // the made-up README fixture: a report arrives, a decision opens, one key
 // answers it. Under the film, one bar per moment; a bar fills while its moment
-// plays, and a click on it jumps there. A click on the picture opens it enlarged. Loads and plays only while on screen,
+// plays, and a click on it jumps there. Loads and plays only while on screen,
 // and not by itself for people who ask for reduced motion.
 
 const width = 2640
