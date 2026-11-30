@@ -3,17 +3,27 @@
 import Image, { type StaticImageData } from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { LoopVideo } from "@/components/loop-video"
 
 // A screenshot that opens large on click: the image lifts out of the page and
 // settles centred over a dimmed backdrop. Closes on click, Escape or the back
 // button, and hands focus back to the image. With reduced motion it only
-// fades. Built on <dialog>, so focus stays inside while it is open.
+// fades. Built on <dialog>, so focus stays inside while it is open. A clip
+// (muted loop) opens the same way and plays, with controls, in the large view.
 
-export type Variant = {
-  src: StaticImageData
-  // Which theme shows this variant, such as "dark:hidden".
-  className?: string
-}
+export type Variant =
+  | {
+      src: StaticImageData
+      // Which theme shows this variant, such as "dark:hidden".
+      className?: string
+    }
+  | {
+      clip: { src: string; poster: string; width: number; height: number }
+      className?: string
+    }
+
+const key = (v: Variant) => ("clip" in v ? v.clip.src : v.src.src)
+const size = (v: Variant) => ("clip" in v ? v.clip : v.src)
 
 const ease = "cubic-bezier(0.2, 0.8, 0.2, 1)"
 const openMs = 380
@@ -37,10 +47,15 @@ export function ZoomImage({
   variants,
   alt,
   frame,
+  children,
 }: {
   variants: Variant[]
   alt: string
   frame: string
+  // Inline content that replaces the default thumbnails, for media that plays
+  // by its own rules (the Prism film). One img or video per variant, in the
+  // same order, so the one showing is the one that opens.
+  children?: React.ReactNode
 }) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -52,12 +67,12 @@ export function ZoomImage({
   const pushed = useRef(false)
   const closing = useRef(false)
 
-  const { width, height } = variants[0].src
+  // Which variant the reader clicked: the one that is showing.
+  const [shown, setShown] = useState(0)
+  const { width, height } = size(variants[0])
 
-  const visibleThumb = () =>
-    Array.from(buttonRef.current?.querySelectorAll("img") ?? []).find(
-      (img) => img.offsetParent !== null,
-    )
+  const thumbs = () =>
+    Array.from(buttonRef.current?.querySelectorAll<HTMLElement>("img, video") ?? [])
 
   const finish = useCallback(() => {
     dialogRef.current?.close()
@@ -126,7 +141,14 @@ export function ZoomImage({
   }, [open])
 
   const onOpen = () => {
-    setPlaceholder(visibleThumb()?.currentSrc)
+    const all = thumbs()
+    const thumb = all.find((el) => el.offsetParent !== null)
+    setShown(thumb ? all.indexOf(thumb) : 0)
+    setPlaceholder(
+      thumb instanceof HTMLVideoElement
+        ? thumb.poster
+        : (thumb as HTMLImageElement | undefined)?.currentSrc,
+    )
     setOpen(true)
   }
 
@@ -140,23 +162,27 @@ export function ZoomImage({
           aria-haspopup="dialog"
           className="block w-full cursor-zoom-in"
         >
-          {variants.map((v) => (
-            <Image
-              key={v.src.src}
-              src={v.src}
-              alt={alt}
-              sizes={inlineSizes}
-              quality={90}
-              className={cn("block h-auto w-full", v.className)}
-            />
-          ))}
+          {children ?? variants.map((v) =>
+            "clip" in v ? (
+              <LoopVideo key={key(v)} label={alt} className={v.className} {...v.clip} />
+            ) : (
+              <Image
+                key={key(v)}
+                src={v.src}
+                alt={alt}
+                sizes={inlineSizes}
+                quality={90}
+                className={cn("block h-auto w-full", v.className)}
+              />
+            ),
+          )}
           <span className="sr-only">(enlarge)</span>
         </button>
       </figure>
 
       {open && (
         // A click anywhere closes, as a convenience; keyboard users have
-        // Escape (the dialog's cancel) and the focused close button.
+        // Escape (the dialog's cancel) and the close button.
         // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
         <dialog
           ref={dialogRef}
@@ -177,16 +203,37 @@ export function ZoomImage({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={placeholder} alt="" className="absolute inset-0 h-full w-full" />
             )}
-            {variants.map((v) => (
-              <Image
-                key={v.src.src}
-                src={v.src}
-                alt={alt}
-                sizes="100vw"
-                quality={90}
-                className={cn("relative block h-full w-full", v.className)}
-              />
-            ))}
+            {variants.map((v, i) =>
+              "clip" in v ? (
+                // Only the clip that was showing; the other theme's stays unloaded.
+                i === shown && (
+                  <video
+                    key={key(v)}
+                    src={v.clip.src}
+                    poster={v.clip.poster}
+                    aria-label={alt}
+                    // Like the inline loop: no autoplay for reduced motion.
+                    autoPlay={!reduced()}
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    // Controls take clicks; only the backdrop closes.
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative block h-full w-full"
+                  />
+                )
+              ) : (
+                <Image
+                  key={key(v)}
+                  src={v.src}
+                  alt={alt}
+                  sizes="100vw"
+                  quality={90}
+                  className={cn("relative block h-full w-full", v.className)}
+                />
+              ),
+            )}
           </div>
           <button
             type="button"

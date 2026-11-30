@@ -1,6 +1,5 @@
 import { type StaticImageData } from "next/image"
 import { cn } from "@/lib/utils"
-import { LoopVideo } from "@/components/loop-video"
 import { ZoomImage } from "@/components/lightbox"
 
 // Project media: real screens of each project, all captured from fixture or
@@ -67,22 +66,19 @@ export function Clip({
   height: number
   className?: string
 }) {
-  const props = { label: alt, width, height }
+  const clip = (c: { src: string; poster: string }, theme?: string) => ({
+    clip: { ...c, width, height },
+    className: theme,
+  })
   return (
-    <figure className={cn(frame, className)}>
-      {dark ? (
-        <>
-          <LoopVideo src={src} poster={poster} className="dark:hidden" {...props} />
-          <LoopVideo
-            src={dark.src}
-            poster={dark.poster}
-            className="hidden dark:block"
-            {...props}
-          />
-        </>
-      ) : (
-        <LoopVideo src={src} poster={poster} {...props} />
-      )}
-    </figure>
+    <ZoomImage
+      variants={
+        dark
+          ? [clip({ src, poster }, "dark:hidden"), clip(dark, "hidden dark:block")]
+          : [clip({ src, poster })]
+      }
+      alt={alt}
+      frame={cn(frame, className)}
+    />
   )
 }
