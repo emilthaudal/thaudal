@@ -28,12 +28,12 @@ export const projectInfo = {
     url: "https://github.com/emilthaudal/prism",
     alt: "Prism on macOS: sessions on the left, the conversation with the desk in the middle, and the board of decisions on the right.",
   },
-  meridian: {
-    name: "Meridian",
+  lumen: {
+    name: "Lumen",
     details: "Swift, SwiftUI, macOS",
     description:
-      "My workday in one native Mac window: calendar, reminders, code reviews and what my agents are waiting on, ranked so the next thing is obvious. Free gaps in the day suggest what fits in them.",
-    alt: "Meridian: the next thing to do, a ranked list of what waits on me, and today's calendar with free slots.",
+      "My daily planner in one native Mac window: one ranked list of what waits on me from code reviews, reminders, meetings and Jira, so the next thing is obvious. Meetings that need it get a prep note, and free gaps in the day suggest what fits in them.",
+    alt: "Lumen: today as one ranked list of reviews, reminders, meeting prep notes and Jira issues, with the next meeting and the day's free slots on the right.",
   },
   drivetrain: {
     name: "Drivetrain",
