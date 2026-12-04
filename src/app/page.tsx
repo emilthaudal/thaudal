@@ -125,12 +125,14 @@ export default async function Home() {
             <p className="mt-2.5 text-[19px] font-medium tracking-tight">
               Tech Lead, Whiteaway
             </p>
-            <ul className="mt-3 -mx-1 space-y-1">
+            {/* Rows bleed into the card's padding so their text lines up with the
+                header while the hover fill keeps an 8px inset from the edge. */}
+            <ul className="mt-3 -mx-3 space-y-1">
               {now.map((item) => (
                 <li key={item.title}>
                   <Link
                     href={item.href}
-                    className="grid grid-cols-[1fr_auto] items-center gap-x-3 rounded-[11px] px-3 py-2 transition-colors hover:bg-foreground/5"
+                    className="grid grid-cols-[1fr_auto] items-center gap-x-3 rounded-[11px] px-3 py-2 transition-[background-color,transform] duration-150 ease-out hover:bg-foreground/5 active:scale-[0.98]"
                   >
                     <span>{item.title}</span>
                     <span className="row-span-2 text-[13px] text-muted-foreground tabular-nums">
@@ -143,7 +145,7 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 px-2 text-[13px] text-muted-foreground">
+            <p className="mt-3 text-[13px] text-muted-foreground">
               Before: Lunar, Beierholm, SSI Schäfer
             </p>
           </div>

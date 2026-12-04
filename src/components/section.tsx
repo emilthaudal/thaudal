@@ -67,17 +67,17 @@ export function Shell({
           {children}
         </main>
 
-        <footer className="mt-32 flex max-w-[44rem] items-center gap-4 pb-10 font-mono text-xs text-muted-foreground">
+        <footer className="mt-32 flex max-w-[44rem] flex-wrap items-center gap-x-4 gap-y-2 pb-10 font-mono text-xs text-muted-foreground">
           <span>© {year} Ugelbølle, Denmark</span>
           <span className="h-px flex-1 bg-border" />
-          <Link href="/now" className="transition-colors hover:text-foreground">
+          <Link href="/now" className="hit-area transition-colors hover:text-foreground">
             Now
           </Link>
           <Link
             href="https://github.com/emilthaudal"
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="hit-area transition-colors hover:text-foreground"
           >
             GitHub
           </Link>
@@ -85,7 +85,7 @@ export function Shell({
             href="https://www.linkedin.com/in/emil-tb"
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="hit-area transition-colors hover:text-foreground"
           >
             LinkedIn
           </Link>

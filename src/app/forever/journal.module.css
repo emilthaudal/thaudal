@@ -233,10 +233,21 @@
   font-size: 0.8125rem;
 }
 .chaptersNav a {
+  position: relative;
   color: var(--parchment);
   text-decoration: none;
   border-bottom: 1px solid var(--rule);
   padding-bottom: 2px;
+}
+/* A finger-sized target around the small mono links. */
+.chaptersNav a::after,
+.topbar a::after {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
+.topbar a {
+  position: relative;
 }
 .chaptersNav a:hover,
 .chaptersNav a:focus-visible {
@@ -322,10 +333,16 @@
 }
 .shot img {
   object-fit: cover;
-  transition: transform 0.6s ease, filter 0.6s ease;
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), filter 300ms ease;
   filter: saturate(0.92);
 }
-.shot:hover img,
+/* Hover only where there is one; a tap on iOS would leave it stuck zoomed. */
+@media (hover: hover) and (pointer: fine) {
+  .shot:hover img {
+    transform: scale(1.03);
+    filter: saturate(1.05);
+  }
+}
 .shot:focus-visible img {
   transform: scale(1.03);
   filter: saturate(1.05);
@@ -470,6 +487,15 @@
     max(12px, env(safe-area-inset-bottom, 0px))
     max(12px, env(safe-area-inset-left, 0px));
 }
+/* The full-screen dark sheet fades in rather than popping over the page;
+   opacity only, so it stays for reduced motion too. */
+.viewer {
+  animation: viewerIn 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes viewerIn {
+  from { opacity: 0; }
+}
+
 .viewerStage {
   position: relative;
   min-height: 0;
@@ -523,8 +549,8 @@
   top: 0;
   right: 0;
   transform: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   font-size: 1.1rem;
 }
 .vcount {

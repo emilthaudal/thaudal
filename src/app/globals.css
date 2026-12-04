@@ -130,8 +130,40 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* A focus ring you can see: the default ring at half strength all but
+     vanished on the paper background. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
   html {
     @apply font-sans;
+    /* Locking scroll for the lightbox removes a classic scrollbar; keeping
+       its gutter stops the page jumping sideways when the lightbox opens. */
+    scrollbar-gutter: stable;
+  }
+}
+
+/* A bigger touch target than the visible control, without moving layout:
+   an invisible box 8px past each edge takes the tap. */
+@utility hit-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+}
+
+/* Touch screens get no hover, so links and buttons dim while pressed instead
+   of flashing the grey WebKit tap box. */
+@media (hover: none) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a:active,
+  button:active {
+    opacity: 0.6;
   }
 }
 
@@ -179,14 +211,19 @@ html:has(dialog.lightbox[open]) {
   position: fixed;
   top: 12px;
   right: 12px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   font-size: 26px;
   line-height: 1;
   color: oklch(0.95 0.003 85);
   background: oklch(0.2 0.002 260 / 0.6);
   cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.lightbox-close:active {
+  transform: scale(0.94);
 }
 
 .lightbox-close:focus-visible {

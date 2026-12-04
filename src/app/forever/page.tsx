@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Alegreya_Sans, IM_Fell_English, JetBrains_Mono } from "next/font/google"
 import { Journal } from "./journal"
 
@@ -47,6 +47,9 @@ export const metadata: Metadata = {
     images: ["/forever/110626_165307.jpg"],
   },
 }
+
+// Always dark, whatever the OS says.
+export const viewport: Viewport = { themeColor: "#0d1014" }
 
 export default function WowPage() {
   return (

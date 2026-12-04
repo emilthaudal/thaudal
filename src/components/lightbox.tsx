@@ -87,11 +87,19 @@ export function ZoomImage({
     const box = boxRef.current
     if (!dialog?.open || !box || closing.current) return
     closing.current = true
+    // Closed while still opening: start from where the box and backdrop are
+    // now, not from fully open, so the motion reverses instead of jumping.
+    const style = getComputedStyle(box)
+    const from = { transform: style.transform, opacity: style.opacity }
+    const opening = box.getAnimations()[0]
+    const backdropFrom = opening?.effect?.getComputedTiming().progress ?? 1
+    dialog.getAnimations({ subtree: true }).forEach((a) => a.cancel())
     const timing = { duration: reduced() ? 150 : closeMs, easing: ease, fill: "forwards" as const }
-    dialog.animate({ opacity: [1, 0] }, { ...timing, pseudoElement: "::backdrop" })
+    dialog.animate({ opacity: [backdropFrom, 0] }, { ...timing, pseudoElement: "::backdrop" })
+    // Measured after the cancel, so the box is back at its resting place.
     const anim = reduced()
-      ? box.animate({ opacity: [1, 0] }, timing)
-      : box.animate({ transform: ["none", fromThumb(buttonRef.current, box)] }, timing)
+      ? box.animate({ opacity: [from.opacity, "0"] }, timing)
+      : box.animate({ transform: [from.transform, fromThumb(buttonRef.current, box)] }, timing)
     // Show the inline image again just before the box lands on it.
     if (!reduced()) {
       setTimeout(() => {

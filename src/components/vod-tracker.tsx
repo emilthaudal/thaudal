@@ -101,6 +101,13 @@ function subscribeNow(listener: () => void) {
 const fmtDay = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" })
 const fmtTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" })
 
+// A malformed date from the daily update shows as nothing instead of
+// throwing and taking the whole page down.
+function fmt(f: Intl.DateTimeFormat, d: Date | number) {
+  const t = typeof d === "number" ? d : d.getTime()
+  return Number.isFinite(t) ? f.format(t) : ""
+}
+
 function maxGames(format: string) {
   const m = /bo(\d)/i.exec(format)
   return m ? Number(m[1]) : 1
@@ -164,7 +171,7 @@ function vodUrl(d: Day, offset: number, preferred: Source) {
 
 function dayLabel(d: Day) {
   const name = /^Day \d/.test(d.label) ? `${d.stage}, ${d.label}` : d.label
-  return `${fmtDay.format(new Date(d.startUtc))} · ${name}`
+  return [fmt(fmtDay, new Date(d.startUtc)), name].filter(Boolean).join(" · ")
 }
 
 function Teams({ m, blurred = false }: { m: Match; blurred?: boolean }) {
@@ -197,7 +204,7 @@ function WatchedToggle({ seen, label, onClick }: { seen: boolean; label: string;
       title={seen ? "Watched" : "Mark as watched"}
       onClick={onClick}
       className={cn(
-        "grid size-[1.125rem] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors",
+        "hit-area grid size-[1.125rem] shrink-0 place-items-center rounded-full border-[1.5px] transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-90",
         seen ? "border-brand bg-brand text-background" : "border-muted-foreground/50 hover:border-foreground"
       )}
     >
@@ -216,7 +223,7 @@ function Choice({ pressed, onClick, children }: { pressed: boolean; onClick: () 
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={cn("transition-colors", pressed ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+      className={cn("hit-area transition-colors", pressed ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
     >
       {children}
     </button>
@@ -255,7 +262,25 @@ export function VodTracker({ schedule: built }: { schedule: Schedule }) {
 
   // Nothing renders on the server: which teams are safe to show depends on
   // what this browser has already watched.
-  if (!prefs) return <p className="text-muted-foreground">Loading games…</p>
+  // The intro doesn't depend on what's been watched, so it renders on the
+  // server; the placeholder holds a screen of height so the footer doesn't
+  // jump when the list arrives.
+  const intro = (
+        <p className="text-muted-foreground">
+          Every game opens Caedrel&apos;s co-stream a minute and a half before it
+          starts. Tick the circle next to a game once you&apos;ve seen it; later
+          matchups stay hidden until you&apos;ve watched the games before them.
+          What you&apos;ve watched is saved in this browser only.
+        </p>
+  )
+  if (!prefs) {
+    return (
+      <>
+        {intro}
+        <p className="mt-8 min-h-dvh text-muted-foreground">Loading games…</p>
+      </>
+    )
+  }
 
   const { days } = schedule
   const slots = days.flatMap((d, di) =>
@@ -293,16 +318,11 @@ export function VodTracker({ schedule: built }: { schedule: Schedule }) {
 
   return (
     <>
-      <p className="text-muted-foreground">
-        Every game opens Caedrel&apos;s co-stream a minute and a half before it
-        starts. Tick the circle next to a game once you&apos;ve seen it; later
-        matchups stay hidden until you&apos;ve watched the games before them.
-        What you&apos;ve watched is saved in this browser only.
-      </p>
+      {intro}
 
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
         <span>
-          {watched} of {live.length} games watched
+          {watched} of {live.length} {live.length === 1 ? "game" : "games"} watched
         </span>
         <span className="text-muted-foreground">
           Open on{" "}
@@ -333,7 +353,7 @@ export function VodTracker({ schedule: built }: { schedule: Schedule }) {
             </p>
             <p className="text-base text-muted-foreground">
               Game {next.n}
-              {maxGames(next.m.format) > 1 && ` of the ${next.m.format}`} · {fmtDay.format(new Date(next.d.startUtc))}
+              {maxGames(next.m.format) > 1 && ` of the ${next.m.format}`} · {fmt(fmtDay, new Date(next.d.startUtc))}
             </p>
             <p className="mt-2 flex flex-wrap gap-x-6">
               {nextUrl && (
@@ -357,6 +377,10 @@ export function VodTracker({ schedule: built }: { schedule: Schedule }) {
         )
       )}
 
+      {!days.length && (
+        <p className="mt-16 text-muted-foreground">No games scheduled yet.</p>
+      )}
+
       {days.map((d, di) => {
         const hide = blurred(di, d)
         return (
@@ -376,7 +400,8 @@ export function VodTracker({ schedule: built }: { schedule: Schedule }) {
             </p>
           )}
           {d.matches.map((m, mi) => {
-            const start = m.startUtc ? Date.parse(m.startUtc) : null
+            const parsed = m.startUtc ? Date.parse(m.startUtc) : NaN
+            const start = Number.isFinite(parsed) ? parsed : null
             // From an hour before the start, so games watched live can be
             // ticked before their VOD is added the next morning.
             const started = start != null && now > start - 3600_000
@@ -387,7 +412,7 @@ export function VodTracker({ schedule: built }: { schedule: Schedule }) {
                   <Teams m={m} blurred={hide} />
                 </p>
                 <p className="text-base text-muted-foreground">
-                  {[start != null && fmtTime.format(start), m.format, m.round].filter(Boolean).join(" · ")}
+                  {[start != null && fmt(fmtTime, start), m.format, m.round].filter(Boolean).join(" · ")}
                 </p>
                 <p className="mt-2 flex flex-wrap gap-x-7 gap-y-2">
                   {onAir && (
@@ -438,7 +463,7 @@ export function VodTracker({ schedule: built }: { schedule: Schedule }) {
       })}
 
       <p className="mt-16 text-base text-muted-foreground">
-        Schedule last updated {fmtDay.format(new Date(schedule.updatedAt))}, {fmtTime.format(new Date(schedule.updatedAt))}.
+        Schedule last updated {fmt(fmtDay, new Date(schedule.updatedAt))}, {fmt(fmtTime, new Date(schedule.updatedAt))}.
       </p>
     </>
   )

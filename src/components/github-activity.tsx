@@ -1,16 +1,16 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { ActivityResponse, ContributionDay } from "@/lib/github-activity"
 
 // ── Colour levels ──────────────────────────────────────────────────────────────
-// Thresholds scale to the busiest day in the dataset, so a quiet year and a
-// blisteringly productive one both use the full colour range.
+// Thresholds scale to the busy end of the dataset (its 95th percentile), so a
+// quiet year and a blisteringly productive one both use the full colour range.
 
 function levelForCount(count: number, maxCount: number): 0 | 1 | 2 | 3 | 4 {
   if (count === 0) return 0
   if (maxCount <= 0) return 0
-  const ratio = count / maxCount
+  const ratio = Math.min(1, count / maxCount)
   if (ratio <= 0.25) return 1
   if (ratio <= 0.5) return 2
   if (ratio <= 0.75) return 3
@@ -36,6 +36,12 @@ type TooltipInfo = {
   y: number
 }
 
+const fmtCount = new Intl.NumberFormat("en-GB")
+
+function contributions(count: number) {
+  return `${fmtCount.format(count)} contribution${count === 1 ? "" : "s"}`
+}
+
 function formatDate(dateStr: string): string {
   const d = new Date(dateStr + "T00:00:00")
   return d.toLocaleDateString("en-GB", {
@@ -58,6 +64,10 @@ function getMonthLabels(
     if (!firstDay) return
     const month = new Date(firstDay.date + "T00:00:00").getMonth()
     if (month !== lastMonth) {
+      // A month that starts the grid with only a week or two would sit on
+      // top of the next label; drop it, as GitHub does.
+      const prev = labels[labels.length - 1]
+      if (prev && i - prev.colIndex < 3) labels.pop()
       labels.push({
         label: new Date(firstDay.date + "T00:00:00").toLocaleString("en-US", {
           month: "short",
@@ -83,9 +93,36 @@ const DOW_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""]
 export function ActivityGrid({ data }: { data: ActivityResponse }) {
   const [tooltip, setTooltip] = useState<TooltipInfo | null>(null)
 
+  const show = (cell: Element, day: ContributionDay) => {
+    const rect = cell.getBoundingClientRect()
+    // Keep the tooltip on screen next to the first and last weeks.
+    const half = 90
+    setTooltip({
+      date: day.date,
+      count: day.count,
+      x: Math.min(Math.max(rect.left + rect.width / 2, half), window.innerWidth - half),
+      y: rect.top,
+    })
+  }
+
+  useEffect(() => {
+    if (!tooltip) return
+    const hide = () => setTooltip(null)
+    // Capture, so the grid's own horizontal scroll counts too.
+    window.addEventListener("scroll", hide, { capture: true, passive: true })
+    document.addEventListener("pointerdown", hide)
+    return () => {
+      window.removeEventListener("scroll", hide, { capture: true })
+      document.removeEventListener("pointerdown", hide)
+    }
+  }, [tooltip])
+
   const numWeeks = data.weeks.length
   const monthLabels = getMonthLabels(data.weeks)
-  const maxCount = Math.max(0, ...data.weeks.flat().map((day) => day.count))
+  // Scale to the 95th percentile of active days, not the maximum, so one
+  // bulk-import day doesn't push the rest of the year into the palest level.
+  const active = data.weeks.flat().map((day) => day.count).filter((c) => c > 0).toSorted((a, b) => a - b)
+  const maxCount = active[Math.floor((active.length - 1) * 0.95)] ?? 0
 
   return (
     // flex + gap, not space-y: Tailwind v4's space-y adds margin to every child
@@ -95,9 +132,9 @@ export function ActivityGrid({ data }: { data: ActivityResponse }) {
       {/* Summary line */}
       <p className="text-muted-foreground">
         <span className="text-foreground tabular-nums">
-          {data.total.toLocaleString()}
+          {fmtCount.format(data.total)}
         </span>{" "}
-        contributions in the last year
+        contribution{data.total === 1 ? "" : "s"} in the last year
       </p>
 
       {/* Grid — fluid, fills full container width */}
@@ -105,12 +142,12 @@ export function ActivityGrid({ data }: { data: ActivityResponse }) {
         {/* Outer layout: [day labels col] [heatmap area] */}
         <div className="flex gap-1 w-full">
           {/* Left column: spacer for month row + day-of-week labels */}
-          <div className="shrink-0 w-7">
+          <div className="shrink-0 w-7 flex flex-col">
             {/* Spacer matching month labels height */}
-            <div className="h-4" />
+            <div className="h-3.5" />
             {/* Day-of-week labels — height matches cell rows */}
             <div
-              className="grid"
+              className="grid flex-1"
               style={{ gridTemplateRows: `repeat(7, 1fr)`, rowGap: "3px" }}
             >
               {DOW_LABELS.map((label, i) => (
@@ -124,8 +161,16 @@ export function ActivityGrid({ data }: { data: ActivityResponse }) {
             </div>
           </div>
 
-          {/* Right column: month labels + week grid */}
-          <div className="flex-1 min-w-0">
+          {/* Right column: month labels + week grid. On a phone a year of
+              weeks would shrink each cell to a pixel or two, so the cells keep
+              a readable minimum and the column scrolls, opened at the latest week. */}
+          <div
+            className="flex-1 min-w-0 overflow-x-auto"
+            ref={(el) => {
+              if (el) el.scrollLeft = el.scrollWidth
+            }}
+          >
+          <div className="min-w-[36rem]">
             {/* Month labels — same grid template as week columns */}
             <div
               className="grid mb-1"
@@ -166,25 +211,24 @@ export function ActivityGrid({ data }: { data: ActivityResponse }) {
                   {week.map((day) => {
                     const level = levelForCount(day.count, maxCount)
                     return (
+                      // The tooltip is a pointer convenience; the year's total is in
+                      // the text above, so the cells stay out of the tab order.
+                      // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
                       <div
                         key={day.date}
-                        className={`rounded-[2px] cursor-default transition-opacity duration-100 aspect-square ${LEVEL_CLASSES[level]}`}
-                        onMouseEnter={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect()
-                          setTooltip({
-                            date: day.date,
-                            count: day.count,
-                            x: rect.left + rect.width / 2,
-                            y: rect.top,
-                          })
-                        }}
-                        onMouseLeave={() => setTooltip(null)}
+                        className={`rounded-[2px] cursor-default aspect-square ${LEVEL_CLASSES[level]}`}
+                        // Hover with a mouse; a tap on a touch screen shows it
+                        // until the next tap or scroll.
+                        onPointerEnter={(e) => e.pointerType === "mouse" && show(e.currentTarget, day)}
+                        onPointerLeave={(e) => e.pointerType === "mouse" && setTooltip(null)}
+                        onClick={(e) => show(e.currentTarget, day)}
                       />
                     )
                   })}
                 </div>
               ))}
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -208,7 +252,7 @@ export function ActivityGrid({ data }: { data: ActivityResponse }) {
           style={{ left: tooltip.x, top: tooltip.y - 8, transform: "translate(-50%, -100%)" }}
         >
           <div className="bg-popover text-popover-foreground text-[11px] border border-border rounded px-2 py-1 shadow-md whitespace-nowrap">
-            <span className="font-medium">{tooltip.count} contribution{tooltip.count !== 1 ? "s" : ""}</span>
+            <span className="font-medium">{contributions(tooltip.count)}</span>
             {" · "}
             <span className="text-muted-foreground">{formatDate(tooltip.date)}</span>
           </div>

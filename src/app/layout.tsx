@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -37,6 +37,15 @@ export const metadata: Metadata = {
       "Tech lead. Agentic engineering with Claude Code. Event-driven backends.",
     creator: "@emilthaudal",
   },
+};
+
+// Safari's toolbar and the iOS overscroll area take the page's own paper or
+// near-black instead of white.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f3ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0f11" },
+  ],
 };
 
 export default function RootLayout({

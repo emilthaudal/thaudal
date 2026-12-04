@@ -249,7 +249,8 @@ export function PrismDemo({
                 onClick={() => jump(i)}
                 aria-current={i === active ? "step" : undefined}
                 className={cn(
-                  "group block w-full pt-2 pb-1 text-left text-sm transition-colors",
+                  // The bar is 2px; the tap target reaches up past it.
+                  "group relative block w-full pt-2 pb-1 text-left text-sm transition-colors after:absolute after:inset-x-0 after:-top-3 after:bottom-0",
                   i === active
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -275,14 +276,14 @@ export function PrismDemo({
           <button
             type="button"
             onClick={enlarge}
-            className="shrink-0 transition-colors hover:text-foreground sm:hidden"
+            className="hit-area shrink-0 transition-colors hover:text-foreground sm:hidden"
           >
             Full screen
           </button>
           <button
             type="button"
             onClick={toggle}
-            className="shrink-0 transition-colors hover:text-foreground"
+            className="hit-area shrink-0 transition-colors hover:text-foreground"
           >
             {playing ? "Pause" : "Play"}
           </button>
