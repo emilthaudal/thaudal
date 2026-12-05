@@ -4,14 +4,14 @@ import { PrismDemo } from "@/components/prism-demo"
 import { cn } from "@/lib/utils"
 import { projectInfo, prismTuiAlt, type ProjectInfo } from "@/data/projects"
 import prismTui from "@/assets/projects/prism-tui.webp"
-import meridianLight from "@/assets/projects/meridian-focus-light.webp"
-import meridianDark from "@/assets/projects/meridian-focus-dark.webp"
+import lumenLight from "@/assets/projects/lumen-light.webp"
+import lumenDark from "@/assets/projects/lumen-dark.webp"
 import modsReadable from "@/assets/projects/mods-readable.webp"
 import relayWorkouts from "@/assets/projects/relay-workouts.webp"
 import claimsLight from "@/assets/projects/claims-case-light.webp"
 import claimsDark from "@/assets/projects/claims-case-dark.webp"
 
-const { claims, prism, meridian, drivetrain, hammi, mods, relay } = projectInfo
+const { claims, prism, lumen, drivetrain, hammi, mods, relay } = projectInfo
 
 // Each project's media, sized by the class it is given: "w-full" to fill the
 // width, or "h-full" plus its own aspect ratio to fit a height.
@@ -35,11 +35,11 @@ const media = {
   tui: (className?: string) => (
     <Shot src={prismTui} alt={prismTuiAlt} className={className} />
   ),
-  meridian: (className?: string) => (
+  lumen: (className?: string) => (
     <ThemedShot
-      light={meridianLight}
-      dark={meridianDark}
-      alt={meridian.alt}
+      light={lumenLight}
+      dark={lumenDark}
+      alt={lumen.alt}
       className={className}
     />
   ),
@@ -77,7 +77,7 @@ const media = {
 
 const fit = {
   tui: "w-full",
-  meridian: "h-full aspect-[2560/1720]",
+  lumen: "h-full aspect-[2560/1720]",
   drivetrain: "h-full aspect-[2048/1280]",
   hammi: "h-full aspect-[780/1160]",
   mods: "h-full aspect-[1280/1000]",
@@ -88,7 +88,7 @@ const fit = {
 
 // A faint tint of each project, so the fill around a picture belongs to it.
 const tint = {
-  meridian: "bg-sky-500/10",
+  lumen: "bg-sky-500/10",
   drivetrain: "bg-emerald-500/10",
   hammi: "bg-pink-400/15",
   tui: "bg-indigo-500/10",
@@ -177,8 +177,8 @@ export function Projects() {
       <div className="breakout pt-3">
         <div className="mt-6 grid gap-x-8 gap-y-12 *:min-w-0 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <Tile className={tint.meridian}>{media.meridian(fit.meridian)}</Tile>
-            <Words info={meridian} />
+            <Tile className={tint.lumen}>{media.lumen(fit.lumen)}</Tile>
+            <Words info={lumen} />
           </div>
           <div>
             <Tile className={tint.drivetrain}>{media.drivetrain(fit.drivetrain)}</Tile>

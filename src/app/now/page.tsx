@@ -80,12 +80,12 @@ export default function NowPage() {
           </Status>
         </Item>
 
-        <Item title="Meridian" details="Swift, SwiftUI, macOS">
+        <Item title="Lumen" details="Swift, SwiftUI, macOS">
           <p>
-            A native Mac app that puts my workday in one window: the calendar,
-            reminders, code reviews and what my agents are waiting on, ranked
-            so the next thing is obvious. Free gaps in the day suggest what
-            fits in them.
+            A native Mac app that is my daily planner: one ranked list of what
+            waits on me from code reviews, reminders, meetings and Jira, so the
+            next thing is obvious. Meetings that need it get a prep note, and
+            free gaps in the day suggest what fits in them.
           </p>
           <Status>In daily use since November. Private for now.</Status>
         </Item>
