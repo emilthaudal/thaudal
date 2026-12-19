@@ -1,12 +1,14 @@
 {
   "name": "thaudal",
   "private": true,
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "bun run --bun next dev",
     "build": "bun run --bun next build",
     "start": "bun run --bun next start",
-    "lint": "oxlint",
-    "typecheck": "tsc --noEmit"
+    "lint": "bun lint",
+    "fmt": "bun fmt",
+    "check": "bun check"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -28,7 +30,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "oxlint": "1.89.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

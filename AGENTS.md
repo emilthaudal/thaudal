@@ -1,4 +1,5 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
@@ -11,7 +12,7 @@ Personal site for thaudal.com, hosted on Vercel (deploys from `main`).
 - **Bun** is the package manager. Never use npm, yarn or pnpm.
 - **Next.js 16**, **React 19**, **TypeScript 5** (strict).
 - **Tailwind CSS v4**: CSS-first config in `src/app/globals.css`, no `tailwind.config.*`.
-- **oxlint**: config in `.oxlintrc.json` (react, nextjs, typescript, jsx-a11y plugins).
+- **Bun 1.5** for lint, format and type check (`bun lint`, `bun fmt`, `bun check`). Lint config is `.oxlintrc.json` (react, nextjs, typescript, jsx-a11y plugins); formatting is Bun's Prettier-compatible default. Vercel runs Bun `1.x` (`vercel.json`), as it doesn't offer a `1.5.x` pin yet.
 - **shadcn/ui**: style `radix-sera`, base color `taupe`, components in `src/components/ui`.
 - **Path alias:** `@/*` → `./src/*`.
 
@@ -21,12 +22,13 @@ Personal site for thaudal.com, hosted on Vercel (deploys from `main`).
 bun install
 bun run dev                   # http://localhost:3000
 bun run build                 # also type-checks
-bun run lint                  # oxlint
-bun run typecheck             # type-check only
-bunx oxlint src/app/page.tsx  # lint one file
+bun lint                      # lint
+bun lint src/app/page.tsx     # lint one file
+bun fmt                       # format (bun fmt --check to verify)
+bun check                     # type-check only
 ```
 
-There are no tests, formatter or codegen.
+There are no tests or codegen.
 
 ## Layout
 
