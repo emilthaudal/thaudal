@@ -21,13 +21,48 @@ export type Note = {
 const DIR = path.join(process.cwd(), "content/garden");
 
 const escapeHtml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
-// Raw HTML in a note is shown as text, never rendered.
-const marked = new Marked({
-  gfm: true,
-  renderer: { html: ({ text }) => escapeHtml(text) },
-});
+// Where a markdown link may go: the web, mail, this page, or another public
+// note. A relative link to a .md file becomes that note's garden link if it is
+// public; any other target (a private note, a vault file, javascript:) is
+// dropped and the link text stays as plain text.
+function safeHref(href: string, slugByName: Map<string, string>) {
+  if (/^(https?:|mailto:|#|\/garden\/)/i.test(href)) return href;
+  const file = href.split("#")[0];
+  if (!/\.md$/i.test(file)) return undefined;
+  let name: string;
+  try {
+    name = decodeURIComponent(file);
+  } catch {
+    return undefined;
+  }
+  const slug = slugByName.get(
+    name.replace(/^.*\//, "").slice(0, -3).toLowerCase(),
+  );
+  return slug && `/garden/${slug}`;
+}
+
+// Raw HTML in a note is shown as text, never rendered, and pictures (which
+// live in the vault) show their alt text.
+function renderer(slugByName: Map<string, string>) {
+  return new Marked({
+    gfm: true,
+    renderer: {
+      html: ({ text }) => escapeHtml(text),
+      image: ({ text }) => escapeHtml(text),
+      link({ href, tokens }) {
+        const text = this.parser.parseInline(tokens);
+        const safe = safeHref(href, slugByName);
+        return safe ? `<a href="${escapeHtml(safe)}">${text}</a>` : text;
+      },
+    },
+  });
+}
 
 type Raw = {
   slug: string;
@@ -132,6 +167,7 @@ export const getNotes = cache(async (): Promise<Note[]> => {
     slugByName.set(r.name.toLowerCase(), r.slug);
     slugByName.set(r.title.toLowerCase(), r.slug);
   }
+  const marked = renderer(slugByName);
   const notes = raws.map((r) => {
     const { body, links } = resolveLinks(r.body, slugByName);
     // The note's own "# Title" would repeat the page heading.

@@ -5,7 +5,8 @@
 //
 // Only notes under Tech/Prism whose frontmatter says `public: true` are copied.
 // The vault is only read, never written. Everything else about a note stays
-// behind: its frontmatter (except the title and date), and %% comments %%.
+// behind: its frontmatter (except the title and date), %% comments %% and
+// HTML comments.
 // content/garden ends up holding exactly the public notes, so a note that is
 // no longer public is removed from it.
 
@@ -115,7 +116,13 @@ for (const file of files.toSorted()) {
     `updated: ${JSON.stringify(updated)}`,
     "---",
     "",
-    body.replace(/%%[\s\S]*?%%/g, "").trim(),
+    body
+      // What Obsidian hides stays behind: %% comments %% (one left open runs
+      // to the end of the note, as in Obsidian) and HTML comments.
+      .replace(/%%[\s\S]*?%%/g, "")
+      .replace(/%%[\s\S]*$/, "")
+      .replace(/<!--[\s\S]*?(-->|$)/g, "")
+      .trim(),
     "",
   ].join("\n");
   notes.push({ slug, content });

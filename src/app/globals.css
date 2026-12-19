@@ -424,6 +424,3 @@ html:has(dialog.lightbox[open]) {
 .note strong {
   font-weight: 500;
 }
-.note img {
-  display: none;
-}
