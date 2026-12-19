@@ -1,13 +1,20 @@
-import type { Metadata } from "next"
-import Link from "next/link"
-import { Hero, Item, Muted, Section, Shell, textLink } from "@/components/section"
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  Hero,
+  Item,
+  Muted,
+  Section,
+  Shell,
+  textLink,
+} from "@/components/section";
 
 export const metadata: Metadata = {
   title: "Now — Emil Thaudal Bønnerup",
   description: "What I'm currently working on, building, and thinking about.",
-}
+};
 
-const LAST_UPDATED = "November 2026"
+const LAST_UPDATED = "November 2026";
 
 // The closing "where it stands" line of each entry.
 function Status({ children }: { children: React.ReactNode }) {
@@ -15,7 +22,7 @@ function Status({ children }: { children: React.ReactNode }) {
     <p>
       <Muted>{children}</Muted>
     </p>
-  )
+  );
 }
 
 export default function NowPage() {
@@ -63,16 +70,16 @@ export default function NowPage() {
           details="Go, Swift, macOS"
         >
           <p>
-            My main side project. I run many Claude Code sessions
-            at once, and two weeks of steering them by hand showed that about a
-            third of my typing was avoidable: go-aheads, news from outside the
-            session, and asking where things stand.
+            My main side project. I run many Claude Code sessions at once, and
+            two weeks of steering them by hand showed that about a third of my
+            typing was avoidable: go-aheads, news from outside the session, and
+            asking where things stand.
           </p>
           <p>
             Prism removes those. I talk to one agent, the desk. It starts
-            sessions in the background, watches them, and brings me only what
-            is mine to decide: a question with options, the evidence behind it
-            and a recommendation. Everything else runs under standing orders.
+            sessions in the background, watches them, and brings me only what is
+            mine to decide: a question with options, the evidence behind it and
+            a recommendation. Everything else runs under standing orders.
           </p>
           <Status>
             Open source and in daily use. Current focus: a native Mac app next
@@ -83,9 +90,9 @@ export default function NowPage() {
         <Item title="Meridian" details="Swift, SwiftUI, macOS">
           <p>
             A native Mac app that puts my workday in one window: the calendar,
-            reminders, code reviews and what my agents are waiting on, ranked
-            so the next thing is obvious. Free gaps in the day suggest what
-            fits in them.
+            reminders, code reviews and what my agents are waiting on, ranked so
+            the next thing is obvious. Free gaps in the day suggest what fits in
+            them.
           </p>
           <Status>In daily use since November. Private for now.</Status>
         </Item>
@@ -102,11 +109,11 @@ export default function NowPage() {
           </p>
           <p>
             Rather than just counting kilometres, it pulls rides from
-            Intervals.icu and cross-references them with the weather: a wet
-            or snowy ride wears a drivetrain much faster than a dry one. Rust
-            API with sqlx compile-time checked queries, so SQL errors surface
-            at <code className="font-mono text-base">cargo build</code>, not
-            at runtime.
+            Intervals.icu and cross-references them with the weather: a wet or
+            snowy ride wears a drivetrain much faster than a dry one. Rust API
+            with sqlx compile-time checked queries, so SQL errors surface at{" "}
+            <code className="font-mono text-base">cargo build</code>, not at
+            runtime.
           </p>
           <Status>Live at drivetrain.thaudal.com.</Status>
         </Item>
@@ -124,9 +131,8 @@ export default function NowPage() {
             shares the same Hammi.
           </p>
           <p>
-            The one hard rule was that it stays gentle: neglect only makes
-            Hammi sad, never sick, and it cheers up as soon as someone looks
-            after it.
+            The one hard rule was that it stays gentle: neglect only makes Hammi
+            sad, never sick, and it cheers up as soon as someone looks after it.
           </p>
         </Item>
 
@@ -140,11 +146,9 @@ export default function NowPage() {
             Intervals.icu, deduplicating as it goes so the same run isn&apos;t
             logged three times.
           </p>
-          <Status>
-            On the back burner, but maintained.
-          </Status>
+          <Status>On the back burner, but maintained.</Status>
         </Item>
       </Section>
     </Shell>
-  )
+  );
 }

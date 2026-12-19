@@ -261,16 +261,40 @@ html:has(dialog.lightbox[open]) {
   pointer-events: none;
   filter: blur(44px);
   background:
-    radial-gradient(38% 60% at 16% 45%, oklch(0.86 0.08 235 / 0.9), transparent 72%),
-    radial-gradient(36% 62% at 52% 30%, oklch(0.87 0.09 0 / 0.85), transparent 72%),
-    radial-gradient(36% 60% at 86% 45%, oklch(0.93 0.09 95 / 0.8), transparent 72%);
+    radial-gradient(
+      38% 60% at 16% 45%,
+      oklch(0.86 0.08 235 / 0.9),
+      transparent 72%
+    ),
+    radial-gradient(
+      36% 62% at 52% 30%,
+      oklch(0.87 0.09 0 / 0.85),
+      transparent 72%
+    ),
+    radial-gradient(
+      36% 60% at 86% 45%,
+      oklch(0.93 0.09 95 / 0.8),
+      transparent 72%
+    );
 }
 
 .dark .halo {
   background:
-    radial-gradient(38% 60% at 16% 45%, oklch(0.5 0.13 245 / 0.5), transparent 72%),
-    radial-gradient(36% 62% at 52% 30%, oklch(0.5 0.15 0 / 0.42), transparent 72%),
-    radial-gradient(36% 60% at 86% 45%, oklch(0.55 0.11 85 / 0.3), transparent 72%);
+    radial-gradient(
+      38% 60% at 16% 45%,
+      oklch(0.5 0.13 245 / 0.5),
+      transparent 72%
+    ),
+    radial-gradient(
+      36% 62% at 52% 30%,
+      oklch(0.5 0.15 0 / 0.42),
+      transparent 72%
+    ),
+    radial-gradient(
+      36% 60% at 86% 45%,
+      oklch(0.55 0.11 85 / 0.3),
+      transparent 72%
+    );
 }
 
 .glass {

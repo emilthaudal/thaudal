@@ -60,7 +60,7 @@ export default function RootLayout({
       className={cn(
         "h-full antialiased",
         geistSans.variable,
-        geistMono.variable
+        geistMono.variable,
       )}
     >
       <body className="min-h-full bg-background text-foreground">

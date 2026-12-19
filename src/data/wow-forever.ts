@@ -2,29 +2,29 @@
 // To add a screenshot: resize it to 1920px wide, drop it in public/forever/
 // named after the in-game timestamp (MMDDYY_HHMMSS.jpg), and add an entry below.
 
-export type Shot = { file: string; alt: string }
+export type Shot = { file: string; alt: string };
 
-export type Chip = { label: string; tone?: "lvl" | "fel" }
+export type Chip = { label: string; tone?: "lvl" | "fel" };
 
 export type Entry = {
-  shots: Shot[]
-  time: string
-  title: string
-  place: string
-  body: string[]
-  chips?: Chip[]
-  quote?: { text: string; by: string }
+  shots: Shot[];
+  time: string;
+  title: string;
+  place: string;
+  body: string[];
+  chips?: Chip[];
+  quote?: { text: string; by: string };
   // "flip" puts the note on the left. Two shots always render as a pair.
-  flip?: boolean
-}
+  flip?: boolean;
+};
 
 export type Day = {
-  id: string
-  numeral: string
-  title: string
-  meta: string
-  entries: Entry[]
-}
+  id: string;
+  numeral: string;
+  title: string;
+  meta: string;
+  entries: Entry[];
+};
 
 export const character = {
   name: "Jetskis Demondawg",
@@ -34,10 +34,10 @@ export const character = {
   played: "1d 3h 56m",
   playedAt: "Sat 22:55",
   companions: ["Tarpad", "Belzazt", "Betanda"],
-}
+};
 
 // Level and progress into it, as read off the XP bar. Levels in between are full.
-export const levelTrack = { from: 19, fromPct: 97, to: 28, toPct: 4 }
+export const levelTrack = { from: 19, fromPct: 97, to: 28, toPct: 4 };
 
 export const days: Day[] = [
   {
@@ -275,7 +275,7 @@ export const days: Day[] = [
       },
     ],
   },
-]
+];
 
 // The closing full-width shot.
 export const finale = {
@@ -291,15 +291,15 @@ export const finale = {
     "Sunday starts at sea. Tattered canvas overhead, a galleon in the haze, and nothing else for miles.",
     "This is the latest page in the journal. More to come.",
   ],
-}
+};
 
 export const hero = {
   file: "110626_165307.jpg",
   alt: "A stone watchtower dissolving into fog among autumn pines, a lantern glowing by a wooden fence",
-}
+};
 
 export const shotCount =
   days.reduce(
     (n, d) => n + d.entries.reduce((m, e) => m + e.shots.length, 0),
-    0
-  ) + 1
+    0,
+  ) + 1;

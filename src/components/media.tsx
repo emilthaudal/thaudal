@@ -1,13 +1,13 @@
-import { type StaticImageData } from "next/image"
-import { cn } from "@/lib/utils"
-import { ZoomImage } from "@/components/lightbox"
+import { type StaticImageData } from "next/image";
+import { cn } from "@/lib/utils";
+import { ZoomImage } from "@/components/lightbox";
 
 // Project media: real screens of each project, all captured from fixture or
 // demo data. The one place the site draws a frame, because a screenshot on the
 // page background needs an edge.
 
 export const frame =
-  "overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/10 shadow-[0_1px_2px_oklch(0_0_0/0.06),0_8px_24px_-12px_oklch(0_0_0/0.18)]"
+  "overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/10 shadow-[0_1px_2px_oklch(0_0_0/0.06),0_8px_24px_-12px_oklch(0_0_0/0.18)]";
 
 // A screenshot with a light and a dark version, following the theme. The
 // hidden one is display:none, so the browser never fetches it. Click to
@@ -18,10 +18,10 @@ export function ThemedShot({
   alt,
   className,
 }: {
-  light: StaticImageData
-  dark: StaticImageData
-  alt: string
-  className?: string
+  light: StaticImageData;
+  dark: StaticImageData;
+  alt: string;
+  className?: string;
 }) {
   return (
     <ZoomImage
@@ -32,7 +32,7 @@ export function ThemedShot({
       alt={alt}
       frame={cn(frame, className)}
     />
-  )
+  );
 }
 
 export function Shot({
@@ -40,11 +40,13 @@ export function Shot({
   alt,
   className,
 }: {
-  src: StaticImageData
-  alt: string
-  className?: string
+  src: StaticImageData;
+  alt: string;
+  className?: string;
 }) {
-  return <ZoomImage variants={[{ src }]} alt={alt} frame={cn(frame, className)} />
+  return (
+    <ZoomImage variants={[{ src }]} alt={alt} frame={cn(frame, className)} />
+  );
 }
 
 // A short muted loop. Plays only while on screen. With a dark version, each
@@ -58,27 +60,30 @@ export function Clip({
   height,
   className,
 }: {
-  src: string
-  poster: string
-  dark?: { src: string; poster: string }
-  alt: string
-  width: number
-  height: number
-  className?: string
+  src: string;
+  poster: string;
+  dark?: { src: string; poster: string };
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
 }) {
   const clip = (c: { src: string; poster: string }, theme?: string) => ({
     clip: { ...c, width, height },
     className: theme,
-  })
+  });
   return (
     <ZoomImage
       variants={
         dark
-          ? [clip({ src, poster }, "dark:hidden"), clip(dark, "hidden dark:block")]
+          ? [
+              clip({ src, poster }, "dark:hidden"),
+              clip(dark, "hidden dark:block"),
+            ]
           : [clip({ src, poster })]
       }
       alt={alt}
       frame={cn(frame, className)}
     />
-  )
+  );
 }

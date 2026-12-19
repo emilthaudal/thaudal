@@ -3,13 +3,13 @@
 // from real accounts.
 
 export type ProjectInfo = {
-  name: string
-  details: string
-  description: string
-  url?: string
+  name: string;
+  details: string;
+  description: string;
+  url?: string;
   // What the project's picture or clip shows.
-  alt?: string
-}
+  alt?: string;
+};
 
 export const projectInfo = {
   claims: {
@@ -67,6 +67,6 @@ export const projectInfo = {
     url: "https://github.com/emilthaudal/Relay",
     alt: "Relay's workout list: rides, runs and a swim by month, each with a badge for whether it has synced.",
   },
-} satisfies Record<string, ProjectInfo>
+} satisfies Record<string, ProjectInfo>;
 
-export const prismTuiAlt = "The same desk in the terminal UI."
+export const prismTuiAlt = "The same desk in the terminal UI.";

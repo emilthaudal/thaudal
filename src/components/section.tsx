@@ -1,5 +1,5 @@
-import Link from "next/link"
-import { cn } from "@/lib/utils"
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 // The site's whole visual system lives here.
 //   - One typeface, Geist Sans. Geist Mono only for the footer.
@@ -10,25 +10,25 @@ import { cn } from "@/lib/utils"
 //   - The home page's hero is the other exception: it runs wide, and its work
 //     card is a glass sheet on a halo (see .glass and .halo).
 
-const year = new Date().getFullYear()
+const year = new Date().getFullYear();
 
 export const textLink =
-  "underline decoration-foreground/25 underline-offset-[5px] transition-colors hover:text-brand hover:decoration-brand/50"
+  "underline decoration-foreground/25 underline-offset-[5px] transition-colors hover:text-brand hover:decoration-brand/50";
 
 const nav = [
   ["Projects", "/#projects"],
   ["Work", "/#work"],
   ["Now", "/now"],
   ["GitHub", "https://github.com/emilthaudal"],
-]
+];
 
 // wide: the header spans the home page's wide hero and carries the links.
 export function Shell({
   children,
   wide,
 }: {
-  children: React.ReactNode
-  wide?: boolean
+  children: React.ReactNode;
+  wide?: boolean;
 }) {
   return (
     <div className="relative overflow-clip">
@@ -70,7 +70,10 @@ export function Shell({
         <footer className="mt-32 flex max-w-[44rem] flex-wrap items-center gap-x-4 gap-y-2 pb-10 font-mono text-xs text-muted-foreground">
           <span>© {year} Ugelbølle, Denmark</span>
           <span className="h-px flex-1 bg-border" />
-          <Link href="/now" className="hit-area transition-colors hover:text-foreground">
+          <Link
+            href="/now"
+            className="hit-area transition-colors hover:text-foreground"
+          >
             Now
           </Link>
           <Link
@@ -92,7 +95,7 @@ export function Shell({
         </footer>
       </div>
     </div>
-  )
+  );
 }
 
 export function Hero({ children }: { children: React.ReactNode }) {
@@ -100,7 +103,7 @@ export function Hero({ children }: { children: React.ReactNode }) {
     <h1 className="pt-28 pb-16 text-[28px] leading-[1.25] tracking-tight sm:pt-40 sm:pb-24 sm:text-[32px]">
       {children}
     </h1>
-  )
+  );
 }
 
 export function Section({
@@ -109,17 +112,17 @@ export function Section({
   className,
   children,
 }: {
-  id?: string
-  label: string
-  className?: string
-  children: React.ReactNode
+  id?: string;
+  label: string;
+  className?: string;
+  children: React.ReactNode;
 }) {
   return (
     <section id={id} className={cn("mt-28 scroll-mt-12", className)}>
       <h2 className="mb-5 text-muted-foreground">{label}</h2>
       <div className="space-y-5">{children}</div>
     </section>
-  )
+  );
 }
 
 // A titled entry: ink title line, grey details on the same line, then prose.
@@ -130,11 +133,11 @@ export function Item({
   className,
   children,
 }: {
-  title: string
-  href?: string
-  details?: string
-  className?: string
-  children?: React.ReactNode
+  title: string;
+  href?: string;
+  details?: string;
+  className?: string;
+  children?: React.ReactNode;
 }) {
   return (
     <div className={cn("pt-4 first:pt-0", className)}>
@@ -151,13 +154,11 @@ export function Item({
         ) : (
           title
         )}
-        {details && (
-          <span className="text-muted-foreground"> · {details}</span>
-        )}
+        {details && <span className="text-muted-foreground"> · {details}</span>}
       </p>
       {children && <div className="mt-1.5 space-y-4">{children}</div>}
     </div>
-  )
+  );
 }
 
 // Numbered list with grey numerals.
@@ -171,9 +172,9 @@ export function Steps({ items }: { items: React.ReactNode[] }) {
         </li>
       ))}
     </ol>
-  )
+  );
 }
 
 export function Muted({ children }: { children: React.ReactNode }) {
-  return <span className="text-muted-foreground">{children}</span>
+  return <span className="text-muted-foreground">{children}</span>;
 }

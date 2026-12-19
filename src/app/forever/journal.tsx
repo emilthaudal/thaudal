@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { useCallback, useEffect, useRef, useState } from "react"
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   character,
   days,
@@ -12,12 +12,12 @@ import {
   shotCount,
   type Entry,
   type Shot,
-} from "@/data/wow-forever"
-import s from "./journal.module.css"
+} from "@/data/wow-forever";
+import s from "./journal.module.css";
 
-const src = (file: string) => `/forever/${file}`
+const src = (file: string) => `/forever/${file}`;
 
-type ViewerItem = Shot & { title: string; meta: string }
+type ViewerItem = Shot & { title: string; meta: string };
 
 // Every clickable shot in page order, so the viewer can step through them.
 const viewerItems: ViewerItem[] = [
@@ -27,25 +27,25 @@ const viewerItems: ViewerItem[] = [
         ...shot,
         title: e.title,
         meta: `${e.time} · ${e.place}`,
-      }))
-    )
+      })),
+    ),
   ),
   {
     ...finale.shot,
     title: finale.title,
     meta: `${finale.eyebrow} · ${finale.place}`,
   },
-]
-const indexOf = (file: string) => viewerItems.findIndex((v) => v.file === file)
+];
+const indexOf = (file: string) => viewerItems.findIndex((v) => v.file === file);
 
 function ShotButton({
   shot,
   sizes,
   onOpen,
 }: {
-  shot: Shot
-  sizes: string
-  onOpen: (i: number) => void
+  shot: Shot;
+  sizes: string;
+  onOpen: (i: number) => void;
 }) {
   return (
     <button
@@ -56,21 +56,21 @@ function ShotButton({
     >
       <Image src={src(shot.file)} alt={shot.alt} fill sizes={sizes} />
     </button>
-  )
+  );
 }
 
 function EntryView({
   entry,
   onOpen,
 }: {
-  entry: Entry
-  onOpen: (i: number) => void
+  entry: Entry;
+  onOpen: (i: number) => void;
 }) {
-  const isPair = entry.shots.length > 1
-  const layout = isPair ? s.pair : entry.flip ? s.flip : ""
+  const isPair = entry.shots.length > 1;
+  const layout = isPair ? s.pair : entry.flip ? s.flip : "";
   const sizes = isPair
     ? "(max-width: 820px) 100vw, 420px"
-    : "(max-width: 820px) 100vw, 780px"
+    : "(max-width: 820px) 100vw, 780px";
   return (
     <article className={`${s.entry} ${layout}`}>
       {entry.shots.map((shot) => (
@@ -103,7 +103,7 @@ function EntryView({
         )}
       </div>
     </article>
-  )
+  );
 }
 
 function Viewer({
@@ -111,34 +111,34 @@ function Viewer({
   onClose,
   onStep,
 }: {
-  index: number
-  onClose: () => void
-  onStep: (delta: number) => void
+  index: number;
+  onClose: () => void;
+  onStep: (delta: number) => void;
 }) {
-  const closeRef = useRef<HTMLButtonElement>(null)
-  const touchX = useRef<number | null>(null)
-  const item = viewerItems[index]
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const touchX = useRef<number | null>(null);
+  const item = viewerItems[index];
 
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null
-    closeRef.current?.focus()
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = overflow
-      previous?.focus()
-    }
-  }, [])
+      document.body.style.overflow = overflow;
+      previous?.focus();
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose()
-      else if (e.key === "ArrowLeft") onStep(-1)
-      else if (e.key === "ArrowRight") onStep(1)
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [onClose, onStep])
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") onStep(-1);
+      else if (e.key === "ArrowRight") onStep(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, onStep]);
 
   return (
     <div
@@ -147,13 +147,13 @@ function Viewer({
       aria-modal="true"
       aria-label="Screenshot viewer"
       onTouchStart={(e) => {
-        touchX.current = e.touches[0].clientX
+        touchX.current = e.touches[0].clientX;
       }}
       onTouchEnd={(e) => {
-        if (touchX.current === null) return
-        const dx = e.changedTouches[0].clientX - touchX.current
-        if (Math.abs(dx) > 50) onStep(dx < 0 ? 1 : -1)
-        touchX.current = null
+        if (touchX.current === null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(dx) > 50) onStep(dx < 0 ? 1 : -1);
+        touchX.current = null;
       }}
     >
       <div className={s.viewerStage}>
@@ -198,30 +198,30 @@ function Viewer({
         <span>{item.meta}</span>
       </div>
     </div>
-  )
+  );
 }
 
 export function Journal({ fontClassName }: { fontClassName: string }) {
-  const [open, setOpen] = useState<number | null>(null)
-  const close = useCallback(() => setOpen(null), [])
+  const [open, setOpen] = useState<number | null>(null);
+  const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
     (delta: number) =>
       setOpen((i) =>
-        i === null ? i : (i + delta + viewerItems.length) % viewerItems.length
+        i === null ? i : (i + delta + viewerItems.length) % viewerItems.length,
       ),
-    []
-  )
+    [],
+  );
 
   const levels = Array.from(
     { length: levelTrack.to - levelTrack.from + 1 },
-    (_, i) => levelTrack.from + i
-  )
+    (_, i) => levelTrack.from + i,
+  );
   const fill = (lvl: number) =>
     lvl === levelTrack.from
       ? levelTrack.fromPct
       : lvl === levelTrack.to
         ? levelTrack.toPct
-        : 100
+        : 100;
 
   return (
     <div className={`${s.root} ${fontClassName}`}>
@@ -360,5 +360,5 @@ export function Journal({ fontClassName }: { fontClassName: string }) {
 
       {open !== null && <Viewer index={open} onClose={close} onStep={step} />}
     </div>
-  )
+  );
 }

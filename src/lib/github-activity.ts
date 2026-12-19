@@ -1,4 +1,4 @@
-const GRAPHQL_URL = "https://api.github.com/graphql"
+const GRAPHQL_URL = "https://api.github.com/graphql";
 
 const CONTRIBUTION_QUERY = `
   query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -16,23 +16,23 @@ const CONTRIBUTION_QUERY = `
       }
     }
   }
-`
+`;
 
 export type ContributionDay = {
-  date: string
-  count: number
-}
+  date: string;
+  count: number;
+};
 
 export type ActivityResponse = {
-  weeks: ContributionDay[][]
-  total: number
-}
+  weeks: ContributionDay[][];
+  total: number;
+};
 
 async function fetchContributions(
   login: string,
   token: string,
   from: string,
-  to: string
+  to: string,
 ): Promise<ContributionDay[][]> {
   const res = await fetch(GRAPHQL_URL, {
     method: "POST",
@@ -45,74 +45,77 @@ async function fetchContributions(
       variables: { login, from, to },
     }),
     next: { revalidate: 3600 },
-  })
+  });
 
   if (!res.ok) {
-    const body = await res.text()
-    throw new Error(`GitHub GraphQL error for ${login}: ${res.status} ${body}`)
+    const body = await res.text();
+    throw new Error(`GitHub GraphQL error for ${login}: ${res.status} ${body}`);
   }
 
-  const json = await res.json()
+  const json = await res.json();
 
   if (json.errors) {
     throw new Error(
-      `GitHub GraphQL errors for ${login}: ${JSON.stringify(json.errors)}`
-    )
+      `GitHub GraphQL errors for ${login}: ${JSON.stringify(json.errors)}`,
+    );
   }
 
-  const weeks: { contributionDays: { date: string; contributionCount: number }[] }[] =
-    json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks ?? []
+  const weeks: {
+    contributionDays: { date: string; contributionCount: number }[];
+  }[] =
+    json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks ??
+    [];
 
   return weeks.map((week) =>
     week.contributionDays.map((day) => ({
       date: day.date,
       count: day.contributionCount,
-    }))
-  )
+    })),
+  );
 }
 
 function mergeWeeks(
   a: ContributionDay[][],
-  b: ContributionDay[][]
+  b: ContributionDay[][],
 ): ContributionDay[][] {
   // Use the longer array as base and merge counts by date
-  const map = new Map<string, number>()
+  const map = new Map<string, number>();
 
   for (const weeks of [a, b]) {
     for (const week of weeks) {
       for (const day of week) {
-        map.set(day.date, (map.get(day.date) ?? 0) + day.count)
+        map.set(day.date, (map.get(day.date) ?? 0) + day.count);
       }
     }
   }
 
   // Reconstruct using structure of array a (or b if a is empty)
-  const base = a.length > 0 ? a : b
+  const base = a.length > 0 ? a : b;
   return base.map((week) =>
     week.map((day) => ({
       date: day.date,
       count: map.get(day.date) ?? 0,
-    }))
-  )
+    })),
+  );
 }
 
 // Fetches both accounts' contribution calendars in parallel and merges them
 // by date. Individual `fetch` calls are cached by Next.js for an hour, so
 // calling this from multiple places in the same render is cheap.
 export async function getGithubActivity(): Promise<ActivityResponse | null> {
-  const personalToken = process.env.GITHUB_TOKEN_PERSONAL
-  const workToken = process.env.GITHUB_TOKEN_WORK
+  const personalToken = process.env.GITHUB_TOKEN_PERSONAL;
+  const workToken = process.env.GITHUB_TOKEN_WORK;
 
   if (!personalToken && !workToken) {
-    return null
+    return null;
   }
 
-  const to = new Date()
-  const from = new Date()
-  from.setFullYear(from.getFullYear() - 1)
+  const to = new Date();
+  const from = new Date();
+  from.setFullYear(from.getFullYear() - 1);
 
-  const fromISO = from.toISOString()
-  const toISO = to.toISOString()
+  const fromISO = from.toISOString();
+  const toISO = to.toISOString();
 
   try {
     const [personalWeeks, workWeeks] = await Promise.all([
@@ -122,14 +125,14 @@ export async function getGithubActivity(): Promise<ActivityResponse | null> {
       workToken
         ? fetchContributions("emilthaudalwg", workToken, fromISO, toISO)
         : Promise.resolve([]),
-    ])
+    ]);
 
-    const weeks = mergeWeeks(personalWeeks, workWeeks)
-    const total = weeks.flat().reduce((sum, day) => sum + day.count, 0)
+    const weeks = mergeWeeks(personalWeeks, workWeeks);
+    const total = weeks.flat().reduce((sum, day) => sum + day.count, 0);
 
-    return { weeks, total }
+    return { weeks, total };
   } catch (err) {
-    console.error("GitHub activity fetch failed:", err)
-    return null
+    console.error("GitHub activity fetch failed:", err);
+    return null;
   }
 }

@@ -232,14 +232,78 @@
         "youtube": "PMj84v_iEGA"
       },
       "matches": [
-        { "id": "sw-r2-m1", "a": "Anyone's Legend", "b": "Top Esports", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-24T17:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-24T17:08:09Z" }] },
-        { "id": "sw-r2-m2", "a": "CTBC Flying Oyster", "b": "Movistar KOI", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-24T18:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-24T18:01:09Z" }] },
-        { "id": "sw-r2-m3", "a": "G2 Esports", "b": "LOS", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-24T19:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-24T19:03:09Z" }] },
-        { "id": "sw-r2-m4", "a": "LYON", "b": "Karmine Corp", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-24T20:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-24T20:10:31Z" }] },
-        { "id": "sw-r2-m5", "a": "Team Secret Whales", "b": "Invictus Gaming", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-24T21:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-24T21:13:09Z" }] },
-        { "id": "sw-r2-m6", "a": "Gen.G", "b": "Hanwha Life Esports", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-24T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-24T22:12:09Z" }] },
-        { "id": "sw-r2-m7", "a": "T1", "b": "Dplus KIA", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-24T23:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-24T23:16:09Z" }] },
-        { "id": "sw-r2-m8", "a": "Team Liquid", "b": "Bilibili Gaming", "format": "Bo1", "round": "Round 2", "startUtc": "2026-10-25T00:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-25T00:27:31Z" }] }
+        {
+          "id": "sw-r2-m1",
+          "a": "Anyone's Legend",
+          "b": "Top Esports",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-24T17:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-24T17:08:09Z" }]
+        },
+        {
+          "id": "sw-r2-m2",
+          "a": "CTBC Flying Oyster",
+          "b": "Movistar KOI",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-24T18:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-24T18:01:09Z" }]
+        },
+        {
+          "id": "sw-r2-m3",
+          "a": "G2 Esports",
+          "b": "LOS",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-24T19:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-24T19:03:09Z" }]
+        },
+        {
+          "id": "sw-r2-m4",
+          "a": "LYON",
+          "b": "Karmine Corp",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-24T20:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-24T20:10:31Z" }]
+        },
+        {
+          "id": "sw-r2-m5",
+          "a": "Team Secret Whales",
+          "b": "Invictus Gaming",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-24T21:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-24T21:13:09Z" }]
+        },
+        {
+          "id": "sw-r2-m6",
+          "a": "Gen.G",
+          "b": "Hanwha Life Esports",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-24T22:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-24T22:12:09Z" }]
+        },
+        {
+          "id": "sw-r2-m7",
+          "a": "T1",
+          "b": "Dplus KIA",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-24T23:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-24T23:16:09Z" }]
+        },
+        {
+          "id": "sw-r2-m8",
+          "a": "Team Liquid",
+          "b": "Bilibili Gaming",
+          "format": "Bo1",
+          "round": "Round 2",
+          "startUtc": "2026-10-25T00:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-25T00:27:31Z" }]
+        }
       ]
     },
     {
@@ -253,10 +317,49 @@
         "youtube": "nqXwbCqm3Mc"
       },
       "matches": [
-        { "id": "sw-r3-m1", "a": "Hanwha Life Esports", "b": "Invictus Gaming", "format": "Bo1", "round": "Round 3", "startUtc": "2026-10-25T17:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-25T17:19:00Z" }] },
-        { "id": "sw-r3-m2", "a": "Top Esports", "b": "G2 Esports", "format": "Bo1", "round": "Round 3", "startUtc": "2026-10-25T18:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-25T18:11:00Z" }] },
-        { "id": "sw-r3-m3", "a": "Movistar KOI", "b": "Dplus KIA", "format": "Bo3", "round": "Round 3", "startUtc": "2026-10-25T19:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-25T19:11:00Z" }, { "n": 2, "startUtc": "2026-10-25T20:10:00Z" }] },
-        { "id": "sw-r3-m4", "a": "Gen.G", "b": "LYON", "format": "Bo3", "round": "Round 3", "startUtc": "2026-10-25T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-25T20:59:00Z" }, { "n": 2, "startUtc": "2026-10-25T21:56:00Z" }, { "n": 3, "startUtc": "2026-10-25T22:43:00Z" }] }
+        {
+          "id": "sw-r3-m1",
+          "a": "Hanwha Life Esports",
+          "b": "Invictus Gaming",
+          "format": "Bo1",
+          "round": "Round 3",
+          "startUtc": "2026-10-25T17:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-25T17:19:00Z" }]
+        },
+        {
+          "id": "sw-r3-m2",
+          "a": "Top Esports",
+          "b": "G2 Esports",
+          "format": "Bo1",
+          "round": "Round 3",
+          "startUtc": "2026-10-25T18:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-25T18:11:00Z" }]
+        },
+        {
+          "id": "sw-r3-m3",
+          "a": "Movistar KOI",
+          "b": "Dplus KIA",
+          "format": "Bo3",
+          "round": "Round 3",
+          "startUtc": "2026-10-25T19:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-25T19:11:00Z" },
+            { "n": 2, "startUtc": "2026-10-25T20:10:00Z" }
+          ]
+        },
+        {
+          "id": "sw-r3-m4",
+          "a": "Gen.G",
+          "b": "LYON",
+          "format": "Bo3",
+          "round": "Round 3",
+          "startUtc": "2026-10-25T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-25T20:59:00Z" },
+            { "n": 2, "startUtc": "2026-10-25T21:56:00Z" },
+            { "n": 3, "startUtc": "2026-10-25T22:43:00Z" }
+          ]
+        }
       ]
     },
     {
@@ -270,10 +373,48 @@
         "youtube": "Y-KF7mAxRHE"
       },
       "matches": [
-        { "id": "sw-r3-m5", "a": "CTBC Flying Oyster", "b": "T1", "format": "Bo1", "round": "Round 3", "startUtc": "2026-10-26T17:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-26T17:12:00Z" }] },
-        { "id": "sw-r3-m6", "a": "Bilibili Gaming", "b": "Karmine Corp", "format": "Bo1", "round": "Round 3", "startUtc": "2026-10-26T18:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-26T18:03:00Z" }] },
-        { "id": "sw-r3-m7", "a": "LOS", "b": "Team Secret Whales", "format": "Bo3", "round": "Round 3", "startUtc": "2026-10-26T19:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-26T19:03:00Z" }, { "n": 2, "startUtc": "2026-10-26T20:01:00Z" }] },
-        { "id": "sw-r3-m8", "a": "Team Liquid", "b": "Anyone's Legend", "format": "Bo3", "round": "Round 3", "startUtc": "2026-10-26T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-26T21:01:00Z" }, { "n": 2, "startUtc": "2026-10-26T21:54:00Z" }] }
+        {
+          "id": "sw-r3-m5",
+          "a": "CTBC Flying Oyster",
+          "b": "T1",
+          "format": "Bo1",
+          "round": "Round 3",
+          "startUtc": "2026-10-26T17:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-26T17:12:00Z" }]
+        },
+        {
+          "id": "sw-r3-m6",
+          "a": "Bilibili Gaming",
+          "b": "Karmine Corp",
+          "format": "Bo1",
+          "round": "Round 3",
+          "startUtc": "2026-10-26T18:00:00Z",
+          "games": [{ "n": 1, "startUtc": "2026-10-26T18:03:00Z" }]
+        },
+        {
+          "id": "sw-r3-m7",
+          "a": "LOS",
+          "b": "Team Secret Whales",
+          "format": "Bo3",
+          "round": "Round 3",
+          "startUtc": "2026-10-26T19:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-26T19:03:00Z" },
+            { "n": 2, "startUtc": "2026-10-26T20:01:00Z" }
+          ]
+        },
+        {
+          "id": "sw-r3-m8",
+          "a": "Team Liquid",
+          "b": "Anyone's Legend",
+          "format": "Bo3",
+          "round": "Round 3",
+          "startUtc": "2026-10-26T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-26T21:01:00Z" },
+            { "n": 2, "startUtc": "2026-10-26T21:54:00Z" }
+          ]
+        }
       ]
     },
     {
@@ -287,8 +428,31 @@
         "youtube": "x3hOhrVbkhc"
       },
       "matches": [
-        { "id": "sw-r4-m1", "a": "Movistar KOI", "b": "T1", "format": "Bo3", "round": "Round 4", "startUtc": "2026-10-28T20:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-28T20:04:55Z" }, { "n": 2, "startUtc": "2026-10-28T21:04:49Z" }] },
-        { "id": "sw-r4-m2", "a": "LYON", "b": "Invictus Gaming", "format": "Bo3", "round": "Round 4", "startUtc": "2026-10-28T23:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-28T21:56:28Z" }, { "n": 2, "startUtc": "2026-10-28T22:42:43Z" }, { "n": 3, "startUtc": "2026-10-28T23:42:59Z" }] }
+        {
+          "id": "sw-r4-m1",
+          "a": "Movistar KOI",
+          "b": "T1",
+          "format": "Bo3",
+          "round": "Round 4",
+          "startUtc": "2026-10-28T20:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-28T20:04:55Z" },
+            { "n": 2, "startUtc": "2026-10-28T21:04:49Z" }
+          ]
+        },
+        {
+          "id": "sw-r4-m2",
+          "a": "LYON",
+          "b": "Invictus Gaming",
+          "format": "Bo3",
+          "round": "Round 4",
+          "startUtc": "2026-10-28T23:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-28T21:56:28Z" },
+            { "n": 2, "startUtc": "2026-10-28T22:42:43Z" },
+            { "n": 3, "startUtc": "2026-10-28T23:42:59Z" }
+          ]
+        }
       ]
     },
     {
@@ -302,8 +466,31 @@
         "youtube": "YdfeqBGYfDk"
       },
       "matches": [
-        { "id": "sw-r4-m3", "a": "CTBC Flying Oyster", "b": "Karmine Corp", "format": "Bo3", "round": "Round 4", "startUtc": "2026-10-29T20:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-29T20:12:00Z" }, { "n": 2, "startUtc": "2026-10-29T20:59:00Z" }] },
-        { "id": "sw-r4-m4", "a": "Bilibili Gaming", "b": "Top Esports", "format": "Bo3", "round": "Round 4", "startUtc": "2026-10-29T23:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-29T22:38:00Z" }, { "n": 2, "startUtc": "2026-10-29T23:26:00Z" }, { "n": 3, "startUtc": "2026-10-30T00:24:00Z" }] }
+        {
+          "id": "sw-r4-m3",
+          "a": "CTBC Flying Oyster",
+          "b": "Karmine Corp",
+          "format": "Bo3",
+          "round": "Round 4",
+          "startUtc": "2026-10-29T20:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-29T20:12:00Z" },
+            { "n": 2, "startUtc": "2026-10-29T20:59:00Z" }
+          ]
+        },
+        {
+          "id": "sw-r4-m4",
+          "a": "Bilibili Gaming",
+          "b": "Top Esports",
+          "format": "Bo3",
+          "round": "Round 4",
+          "startUtc": "2026-10-29T23:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-29T22:38:00Z" },
+            { "n": 2, "startUtc": "2026-10-29T23:26:00Z" },
+            { "n": 3, "startUtc": "2026-10-30T00:24:00Z" }
+          ]
+        }
       ]
     },
     {
@@ -317,8 +504,31 @@
         "youtube": "WdtUE3UPukc"
       },
       "matches": [
-        { "id": "sw-r4-m5", "a": "Team Liquid", "b": "LOS", "format": "Bo3", "round": "Round 4", "startUtc": "2026-10-30T20:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-30T20:04:43Z" }, { "n": 2, "startUtc": "2026-10-30T20:54:32Z" }, { "n": 3, "startUtc": "2026-10-30T21:54:15Z" }] },
-        { "id": "sw-r4-m6", "a": "G2 Esports", "b": "Hanwha Life Esports", "format": "Bo3", "round": "Round 4", "startUtc": "2026-10-30T23:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-30T23:07:12Z" }, { "n": 2, "startUtc": "2026-10-30T23:55:23Z" }] }
+        {
+          "id": "sw-r4-m5",
+          "a": "Team Liquid",
+          "b": "LOS",
+          "format": "Bo3",
+          "round": "Round 4",
+          "startUtc": "2026-10-30T20:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-30T20:04:43Z" },
+            { "n": 2, "startUtc": "2026-10-30T20:54:32Z" },
+            { "n": 3, "startUtc": "2026-10-30T21:54:15Z" }
+          ]
+        },
+        {
+          "id": "sw-r4-m6",
+          "a": "G2 Esports",
+          "b": "Hanwha Life Esports",
+          "format": "Bo3",
+          "round": "Round 4",
+          "startUtc": "2026-10-30T23:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-30T23:07:12Z" },
+            { "n": 2, "startUtc": "2026-10-30T23:55:23Z" }
+          ]
+        }
       ]
     },
     {
@@ -332,9 +542,43 @@
         "youtube": "cygwpDyUvWY"
       },
       "matches": [
-        { "id": "sw-r5-m1", "a": "Movistar KOI", "b": "Karmine Corp", "format": "Bo3", "round": "Round 5", "startUtc": "2026-10-31T17:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-31T17:10:00Z" }, { "n": 2, "startUtc": "2026-10-31T18:09:00Z" }] },
-        { "id": "sw-r5-m2", "a": "LOS", "b": "LYON", "format": "Bo3", "round": "Round 5", "startUtc": "2026-10-31T20:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-31T18:59:00Z" }, { "n": 2, "startUtc": "2026-10-31T19:54:00Z" }, { "n": 3, "startUtc": "2026-10-31T21:01:00Z" }] },
-        { "id": "sw-r5-m3", "a": "Hanwha Life Esports", "b": "Bilibili Gaming", "format": "Bo3", "round": "Round 5", "startUtc": "2026-10-31T23:00:00Z", "games": [{ "n": 1, "startUtc": "2026-10-31T21:55:24Z" }, { "n": 2, "startUtc": "2026-10-31T22:57:32Z" }] }
+        {
+          "id": "sw-r5-m1",
+          "a": "Movistar KOI",
+          "b": "Karmine Corp",
+          "format": "Bo3",
+          "round": "Round 5",
+          "startUtc": "2026-10-31T17:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-31T17:10:00Z" },
+            { "n": 2, "startUtc": "2026-10-31T18:09:00Z" }
+          ]
+        },
+        {
+          "id": "sw-r5-m2",
+          "a": "LOS",
+          "b": "LYON",
+          "format": "Bo3",
+          "round": "Round 5",
+          "startUtc": "2026-10-31T20:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-31T18:59:00Z" },
+            { "n": 2, "startUtc": "2026-10-31T19:54:00Z" },
+            { "n": 3, "startUtc": "2026-10-31T21:01:00Z" }
+          ]
+        },
+        {
+          "id": "sw-r5-m3",
+          "a": "Hanwha Life Esports",
+          "b": "Bilibili Gaming",
+          "format": "Bo3",
+          "round": "Round 5",
+          "startUtc": "2026-10-31T23:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-10-31T21:55:24Z" },
+            { "n": 2, "startUtc": "2026-10-31T22:57:32Z" }
+          ]
+        }
       ]
     },
     {
@@ -347,7 +591,22 @@
         "twitch": "2918508215",
         "youtube": "PkgPJdFBIEw"
       },
-      "matches": [{ "id": "qf1", "a": "Top Esports", "b": "Invictus Gaming", "format": "Bo5", "round": "Quarterfinal", "startUtc": "2026-11-03T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-11-03T22:08:22Z" }, { "n": 2, "startUtc": "2026-11-03T23:00:34Z" }, { "n": 3, "startUtc": "2026-11-04T00:07:52Z" }, { "n": 4, "startUtc": "2026-11-04T02:13:36Z" }] }]
+      "matches": [
+        {
+          "id": "qf1",
+          "a": "Top Esports",
+          "b": "Invictus Gaming",
+          "format": "Bo5",
+          "round": "Quarterfinal",
+          "startUtc": "2026-11-03T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-11-03T22:08:22Z" },
+            { "n": 2, "startUtc": "2026-11-03T23:00:34Z" },
+            { "n": 3, "startUtc": "2026-11-04T00:07:52Z" },
+            { "n": 4, "startUtc": "2026-11-04T02:13:36Z" }
+          ]
+        }
+      ]
     },
     {
       "id": "2026-11-04",
@@ -359,7 +618,21 @@
         "twitch": "2919370861",
         "youtube": "qk5gxmn5LUM"
       },
-      "matches": [{ "id": "qf2", "a": "Gen.G", "b": "LYON", "format": "Bo5", "round": "Quarterfinal", "startUtc": "2026-11-04T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-11-04T22:14:25Z" }, { "n": 2, "startUtc": "2026-11-04T23:06:33Z" }, { "n": 3, "startUtc": "2026-11-04T23:54:40Z" }] }]
+      "matches": [
+        {
+          "id": "qf2",
+          "a": "Gen.G",
+          "b": "LYON",
+          "format": "Bo5",
+          "round": "Quarterfinal",
+          "startUtc": "2026-11-04T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-11-04T22:14:25Z" },
+            { "n": 2, "startUtc": "2026-11-04T23:06:33Z" },
+            { "n": 3, "startUtc": "2026-11-04T23:54:40Z" }
+          ]
+        }
+      ]
     },
     {
       "id": "2026-11-05",
@@ -371,7 +644,21 @@
         "twitch": "2920398296",
         "youtube": "OGSoJLVPoMs"
       },
-      "matches": [{ "id": "qf3", "a": "Dplus KIA", "b": "Bilibili Gaming", "format": "Bo5", "round": "Quarterfinal", "startUtc": "2026-11-05T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-11-05T22:13:36Z" }, { "n": 2, "startUtc": "2026-11-05T23:07:58Z" }, { "n": 3, "startUtc": "2026-11-06T00:00:59Z" }] }]
+      "matches": [
+        {
+          "id": "qf3",
+          "a": "Dplus KIA",
+          "b": "Bilibili Gaming",
+          "format": "Bo5",
+          "round": "Quarterfinal",
+          "startUtc": "2026-11-05T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-11-05T22:13:36Z" },
+            { "n": 2, "startUtc": "2026-11-05T23:07:58Z" },
+            { "n": 3, "startUtc": "2026-11-06T00:00:59Z" }
+          ]
+        }
+      ]
     },
     {
       "id": "2026-11-06",
@@ -383,7 +670,22 @@
         "twitch": "2921274445",
         "youtube": "xSq6HwlKv5Q"
       },
-      "matches": [{ "id": "qf4", "a": "T1", "b": "Karmine Corp", "format": "Bo5", "round": "Quarterfinal", "startUtc": "2026-11-06T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-11-06T22:13:42Z" }, { "n": 2, "startUtc": "2026-11-06T23:16:02Z" }, { "n": 3, "startUtc": "2026-11-07T00:03:36Z" }, { "n": 4, "startUtc": "2026-11-07T01:06:58Z" }] }]
+      "matches": [
+        {
+          "id": "qf4",
+          "a": "T1",
+          "b": "Karmine Corp",
+          "format": "Bo5",
+          "round": "Quarterfinal",
+          "startUtc": "2026-11-06T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-11-06T22:13:42Z" },
+            { "n": 2, "startUtc": "2026-11-06T23:16:02Z" },
+            { "n": 3, "startUtc": "2026-11-07T00:03:36Z" },
+            { "n": 4, "startUtc": "2026-11-07T01:06:58Z" }
+          ]
+        }
+      ]
     },
     {
       "id": "2026-11-07",
@@ -395,7 +697,21 @@
         "twitch": "2922290548",
         "youtube": "KsUPtA_HpAE"
       },
-      "matches": [{ "id": "sf1", "a": "Gen.G", "b": "Invictus Gaming", "format": "Bo5", "round": "Semifinal", "startUtc": "2026-11-07T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-11-07T22:14:00Z" }, { "n": 2, "startUtc": "2026-11-07T23:09:00Z" }, { "n": 3, "startUtc": "2026-11-08T00:00:00Z" }] }]
+      "matches": [
+        {
+          "id": "sf1",
+          "a": "Gen.G",
+          "b": "Invictus Gaming",
+          "format": "Bo5",
+          "round": "Semifinal",
+          "startUtc": "2026-11-07T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-11-07T22:14:00Z" },
+            { "n": 2, "startUtc": "2026-11-07T23:09:00Z" },
+            { "n": 3, "startUtc": "2026-11-08T00:00:00Z" }
+          ]
+        }
+      ]
     },
     {
       "id": "2026-11-08",
@@ -407,7 +723,22 @@
         "twitch": "2923277721",
         "youtube": "SY5bztGET2M"
       },
-      "matches": [{ "id": "sf2", "a": "T1", "b": "Bilibili Gaming", "format": "Bo5", "round": "Semifinal", "startUtc": "2026-11-08T22:00:00Z", "games": [{ "n": 1, "startUtc": "2026-11-08T22:14:38Z" }, { "n": 2, "startUtc": "2026-11-08T23:05:20Z" }, { "n": 3, "startUtc": "2026-11-08T23:58:24Z" }, { "n": 4, "startUtc": "2026-11-09T00:56:30Z" }] }]
+      "matches": [
+        {
+          "id": "sf2",
+          "a": "T1",
+          "b": "Bilibili Gaming",
+          "format": "Bo5",
+          "round": "Semifinal",
+          "startUtc": "2026-11-08T22:00:00Z",
+          "games": [
+            { "n": 1, "startUtc": "2026-11-08T22:14:38Z" },
+            { "n": 2, "startUtc": "2026-11-08T23:05:20Z" },
+            { "n": 3, "startUtc": "2026-11-08T23:58:24Z" },
+            { "n": 4, "startUtc": "2026-11-09T00:56:30Z" }
+          ]
+        }
+      ]
     },
     {
       "id": "2026-11-14",
@@ -415,7 +746,17 @@
       "stage": "Knockouts",
       "startUtc": "2026-11-14T19:00:00Z",
       "stream": {},
-      "matches": [{ "id": "final", "a": "Gen.G", "b": "Bilibili Gaming", "format": "Bo5", "round": "Final (Brooklyn)", "startUtc": "2026-11-14T19:00:00Z", "games": [] }]
+      "matches": [
+        {
+          "id": "final",
+          "a": "Gen.G",
+          "b": "Bilibili Gaming",
+          "format": "Bo5",
+          "round": "Final (Brooklyn)",
+          "startUtc": "2026-11-14T19:00:00Z",
+          "games": []
+        }
+      ]
     }
   ]
 }

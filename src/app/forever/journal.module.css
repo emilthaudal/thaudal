@@ -94,17 +94,33 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40% 30% at 30% 60%, rgba(233, 225, 207, 0.1), transparent 70%),
-    radial-gradient(35% 25% at 70% 45%, rgba(233, 225, 207, 0.08), transparent 70%);
+    radial-gradient(
+      40% 30% at 30% 60%,
+      rgba(233, 225, 207, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 25% at 70% 45%,
+      rgba(233, 225, 207, 0.08),
+      transparent 70%
+    );
   animation: fog 28s linear infinite alternate;
 }
 @keyframes drift {
-  from { transform: scale(1.04); }
-  to { transform: scale(1.12) translate(-1.5%, -1%); }
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12) translate(-1.5%, -1%);
+  }
 }
 @keyframes fog {
-  from { transform: translateX(-6%); }
-  to { transform: translateX(6%); }
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
 }
 
 .heroInner {
@@ -333,7 +349,9 @@
 }
 .shot img {
   object-fit: cover;
-  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), filter 300ms ease;
+  transition:
+    transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 300ms ease;
   filter: saturate(0.92);
 }
 /* Hover only where there is one; a tap on iOS would leave it stuck zoomed. */
@@ -493,7 +511,9 @@
   animation: viewerIn 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 @keyframes viewerIn {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 .viewerStage {
@@ -543,8 +563,12 @@
   color: var(--ember);
   outline: none;
 }
-.vprev { left: 8px; }
-.vnext { right: 8px; }
+.vprev {
+  left: 8px;
+}
+.vnext {
+  right: 8px;
+}
 .vclose {
   top: 0;
   right: 0;
@@ -571,22 +595,49 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  .flip .shot { order: 0; }
-  .pair .shot:nth-child(2) { margin-top: 0; }
-  .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ledger > div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .ledger > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
-  .finaleText { grid-template-columns: minmax(0, 1fr); }
-  .chapter { padding-block: 56px 16px; }
-  .finale .shot { aspect-ratio: 16 / 9; }
+  .flip .shot {
+    order: 0;
+  }
+  .pair .shot:nth-child(2) {
+    margin-top: 0;
+  }
+  .ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ledger > div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .ledger > div:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+  .finaleText {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chapter {
+    padding-block: 56px 16px;
+  }
+  .finale .shot {
+    aspect-ratio: 16 / 9;
+  }
 }
 @media (max-width: 480px) {
-  .barLabels span:nth-child(even) { visibility: hidden; }
+  .barLabels span:nth-child(even) {
+    visibility: hidden;
+  }
   .vprev,
-  .vnext { top: auto; bottom: 8px; transform: none; }
+  .vnext {
+    top: auto;
+    bottom: 8px;
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .heroImg,
-  .fog { animation: none; }
-  .shot img { transition: none; }
+  .fog {
+    animation: none;
+  }
+  .shot img {
+    transition: none;
+  }
 }

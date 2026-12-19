@@ -1,5 +1,5 @@
-import Link from "next/link"
-import { ActivityGrid } from "@/components/github-activity"
+import Link from "next/link";
+import { ActivityGrid } from "@/components/github-activity";
 import {
   Item,
   Muted,
@@ -7,9 +7,9 @@ import {
   Shell,
   Steps,
   textLink,
-} from "@/components/section"
-import { getGithubActivity } from "@/lib/github-activity"
-import { Projects, media } from "@/components/projects"
+} from "@/components/section";
+import { getGithubActivity } from "@/lib/github-activity";
+import { Projects, media } from "@/components/projects";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -34,7 +34,7 @@ const agenticWork = [
     description:
       "A live progress band for long and multi-agent runs, a readable transcript, and the right GitHub account per repo.",
   },
-]
+];
 
 const work = [
   {
@@ -61,7 +61,7 @@ const work = [
     description:
       "Warehouse management for automated logistics: real conveyors, real consequences.",
   },
-]
+];
 
 const stack = {
   Agentic:
@@ -70,7 +70,7 @@ const stack = {
   Patterns:
     "Event sourcing, CQRS, event-driven architecture, domain-driven design",
   Infrastructure: "Azure, AWS, Docker, distributed systems",
-}
+};
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 // Server Component: only the activity grid's tooltip ships as client JS.
@@ -95,10 +95,10 @@ const now = [
     when: "2026",
     href: "#projects",
   },
-]
+];
 
 export default async function Home() {
-  const activity = await getGithubActivity()
+  const activity = await getGithubActivity();
 
   return (
     <Shell wide>
@@ -110,8 +110,8 @@ export default async function Home() {
           </h1>
           <p className="mt-6 max-w-[30rem] text-muted-foreground">
             Nine years of warehouses, payments and fulfilment. Today I lead
-            teams at Whiteaway, where agents write my code and I build the
-            tools that make that safe.
+            teams at Whiteaway, where agents write my code and I build the tools
+            that make that safe.
           </p>
         </div>
 
@@ -186,9 +186,9 @@ export default async function Home() {
           backend services with several small teams.
         </p>
         <p>
-          I work agent-first. I scope the work, agents implement it, and I
-          spend my time on review and on the harness that makes their output
-          safe to merge.
+          I work agent-first. I scope the work, agents implement it, and I spend
+          my time on review and on the harness that makes their output safe to
+          merge.
         </p>
         <p>
           Agents are only as good as the task they&apos;re given and the checks
@@ -233,7 +233,9 @@ export default async function Home() {
         {activity ? (
           <ActivityGrid data={activity} />
         ) : (
-          <p className="text-muted-foreground">Activity unavailable right now.</p>
+          <p className="text-muted-foreground">
+            Activity unavailable right now.
+          </p>
         )}
       </Section>
 
@@ -270,5 +272,5 @@ export default async function Home() {
         </p>
       </Section>
     </Shell>
-  )
+  );
 }
