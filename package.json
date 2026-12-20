@@ -8,7 +8,8 @@
     "start": "bun run --bun next start",
     "lint": "bun lint",
     "fmt": "bun fmt",
-    "check": "bun check"
+    "check": "bun check",
+    "garden": "bun scripts/garden-sync.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -16,6 +17,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
+    "marked": "^18.4.2",
     "next": "16.2.4",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.4.3",

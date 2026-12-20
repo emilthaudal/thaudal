@@ -322,3 +322,105 @@ html:has(dialog.lightbox[open]) {
     transparent 75%
   );
 }
+
+/* A garden note's rendered markdown, in the site's own terms: body size,
+   hierarchy by ink and grey, no boxes. Headings are ink lines with room above;
+   quotes and code step back to grey. */
+.note {
+  overflow-wrap: break-word;
+}
+.note > * + * {
+  margin-top: 1.25rem;
+}
+.note :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 3rem;
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.note :is(h3, h4, h5, h6) {
+  margin-top: 2rem;
+  color: var(--muted-foreground);
+}
+.note :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.5rem;
+}
+.note a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--foreground) 25%,
+    transparent
+  );
+  text-underline-offset: 5px;
+  transition:
+    color 150ms,
+    text-decoration-color 150ms;
+}
+.note a:hover {
+  color: var(--brand);
+  text-decoration-color: color-mix(in oklab, var(--brand) 50%, transparent);
+}
+.note :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.note ul {
+  list-style: disc;
+}
+.note ol {
+  list-style: decimal;
+}
+.note li::marker {
+  color: var(--muted-foreground);
+}
+.note li + li,
+.note li > :is(ul, ol) {
+  margin-top: 0.375rem;
+}
+.note blockquote {
+  padding-left: 1.25rem;
+  color: var(--muted-foreground);
+}
+.note blockquote > * + * {
+  margin-top: 0.75rem;
+}
+.note code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.note pre {
+  overflow-x: auto;
+  border-radius: 11px;
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.note pre code {
+  font-size: inherit;
+}
+.note hr {
+  margin-block: 3rem;
+  border: 0;
+}
+.note table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.note :is(th, td) {
+  padding: 0.375rem 1.5rem 0.375rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.note th {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.note strong {
+  font-weight: 500;
+}

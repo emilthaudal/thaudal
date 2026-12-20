@@ -19,6 +19,7 @@ const nav = [
   ["Projects", "/#projects"],
   ["Work", "/#work"],
   ["Now", "/now"],
+  ["Garden", "/garden"],
   ["GitHub", "https://github.com/emilthaudal"],
 ];
 
@@ -75,6 +76,12 @@ export function Shell({
             className="hit-area transition-colors hover:text-foreground"
           >
             Now
+          </Link>
+          <Link
+            href="/garden"
+            className="hit-area transition-colors hover:text-foreground"
+          >
+            Garden
           </Link>
           <Link
             href="https://github.com/emilthaudal"
