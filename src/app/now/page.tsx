@@ -8,13 +8,44 @@ import {
   Shell,
   textLink,
 } from "@/components/section";
+import { formatDate, getNotes } from "@/lib/garden";
+import {
+  type ActivityResponse,
+  getGithubActivity,
+  getRecentRepos,
+} from "@/lib/github-activity";
 
 export const metadata: Metadata = {
   title: "Now — Emil Thaudal Bønnerup",
   description: "What I'm currently working on, building, and thinking about.",
 };
 
+// The prose below is written by hand; "Lately" builds itself from GitHub and
+// the garden, and refreshes hourly with the GitHub data.
 const LAST_UPDATED = "November 2026";
+const DAYS = 30;
+
+const fmt = new Intl.NumberFormat("en-GB");
+
+function ago(iso: string) {
+  const days = Math.floor((Date.now() - Date.parse(iso)) / 86_400_000);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  return `${days} days ago`;
+}
+
+// Contributions over the last DAYS days, and on how many of them.
+function recent(activity: ActivityResponse | null) {
+  if (!activity) return null;
+  const since = new Date(Date.now() - DAYS * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
+  const days = activity.weeks.flat().filter((d) => d.date > since);
+  return {
+    contributions: days.reduce((sum, d) => sum + d.count, 0),
+    activeDays: days.filter((d) => d.count > 0).length,
+  };
+}
 
 // The closing "where it stands" line of each entry.
 function Status({ children }: { children: React.ReactNode }) {
@@ -25,7 +56,15 @@ function Status({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function NowPage() {
+export default async function NowPage() {
+  const [activity, repos, notes] = await Promise.all([
+    getGithubActivity(),
+    getRecentRepos(DAYS),
+    getNotes(),
+  ]);
+
+  const github = recent(activity);
+
   return (
     <Shell>
       <Hero>
@@ -33,7 +72,7 @@ export default function NowPage() {
       </Hero>
 
       <p className="text-muted-foreground">
-        Last updated {LAST_UPDATED}. Inspired by{" "}
+        Inspired by{" "}
         <Link
           href="https://nownownow.com/about"
           target="_blank"
@@ -42,10 +81,68 @@ export default function NowPage() {
         >
           nownownow.com
         </Link>
-        ; the idea is to keep this honest and up to date.
+        ; the idea is to keep this honest and up to date. The first section
+        keeps itself current from GitHub and my published notes; I last updated
+        the rest in {LAST_UPDATED}.
       </p>
 
-      <Section label="Work" className="mt-16">
+      <Section label="Lately" className="mt-16">
+        {github && (
+          <p>
+            {fmt.format(github.contributions)} contribution
+            {github.contributions === 1 ? "" : "s"} on GitHub in the last {DAYS}{" "}
+            days,{" "}
+            <Muted>
+              on {github.activeDays} of them, across my personal and work
+              accounts.
+            </Muted>
+          </p>
+        )}
+
+        {repos.map((repo) => (
+          <Item
+            key={repo.name}
+            title={repo.name}
+            href={repo.url}
+            details={[repo.language, `pushed ${ago(repo.pushedAt)}`]
+              .filter(Boolean)
+              .join(", ")}
+          >
+            {repo.description && <p>{repo.description}</p>}
+          </Item>
+        ))}
+
+        {!github && repos.length === 0 && (
+          <p className="text-muted-foreground">
+            GitHub activity is unavailable right now.
+          </p>
+        )}
+      </Section>
+
+      <Section label="Notes">
+        {notes.length ? (
+          <ul className="space-y-2">
+            {notes.slice(0, 3).map((n) => (
+              <li key={n.slug}>
+                <Link href={`/garden/${n.slug}`} className={textLink}>
+                  {n.title}
+                </Link>
+                {n.updated && <Muted> · {formatDate(n.updated)}</Muted>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-muted-foreground">
+            Nothing published in the{" "}
+            <Link href="/garden" className={textLink}>
+              garden
+            </Link>{" "}
+            yet.
+          </p>
+        )}
+      </Section>
+
+      <Section label="Work">
         <Item title="Whiteaway, tech lead" details="2024 – now">
           <p>
             Event-driven fulfilment services, built with several small teams.

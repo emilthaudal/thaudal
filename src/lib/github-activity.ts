@@ -99,6 +99,64 @@ function mergeWeeks(
   );
 }
 
+export type RecentRepo = {
+  name: string;
+  url: string;
+  description: string | null;
+  language: string | null;
+  pushedAt: string;
+};
+
+// Public repos on the personal account pushed in the last `days` days, most
+// recent first. Only public repos, so nothing from the work account or a
+// private repo is named. Cached for an hour like the calendar.
+export async function getRecentRepos(days = 30): Promise<RecentRepo[]> {
+  const token = process.env.GITHUB_TOKEN_PERSONAL;
+  try {
+    const res = await fetch(
+      "https://api.github.com/users/emilthaudal/repos?type=owner&sort=pushed&per_page=20",
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
+        next: { revalidate: 3600 },
+      },
+    );
+    if (!res.ok) throw new Error(`GitHub repos: ${res.status}`);
+    const repos: {
+      name: string;
+      html_url: string;
+      description: string | null;
+      language: string | null;
+      pushed_at: string;
+      fork: boolean;
+      archived: boolean;
+      private: boolean;
+    }[] = await res.json();
+    const since = Date.now() - days * 86_400_000;
+    return repos
+      .filter(
+        (r) =>
+          !r.fork &&
+          !r.archived &&
+          !r.private &&
+          Date.parse(r.pushed_at) >= since,
+      )
+      .slice(0, 5)
+      .map((r) => ({
+        name: r.name,
+        url: r.html_url,
+        description: r.description,
+        language: r.language,
+        pushedAt: r.pushed_at,
+      }));
+  } catch (err) {
+    console.error("GitHub repos fetch failed:", err);
+    return [];
+  }
+}
+
 // Fetches both accounts' contribution calendars in parallel and merges them
 // by date. Individual `fetch` calls are cached by Next.js for an hour, so
 // calling this from multiple places in the same render is cheap.
