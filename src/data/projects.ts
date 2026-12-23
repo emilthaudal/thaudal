@@ -17,7 +17,6 @@ export const projectInfo = {
     details: "Rust, React, Postgres, AWS",
     description:
       "Claims and returns for webshops, from the customer's first message to the refund. A claim form on the shop's own site, a workspace where agents work each case with one thread per party, a warehouse screen for returns, rules that handle the routine cases, and an MCP server so AI agents can work cases with a person approving every change. API first: the workspace uses only the public API.",
-    url: "https://site-staging-46a8.up.railway.app",
     alt: "A warranty claim for a leaking dishwasher in the agent workspace: the claimed item and order on the left, the customer's thread in the middle, and the next steps the workflow allows on the right.",
   },
   prism: {
@@ -28,12 +27,20 @@ export const projectInfo = {
     url: "https://github.com/emilthaudal/prism",
     alt: "Prism on macOS: sessions on the left, the conversation with the desk in the middle, and the board of decisions on the right.",
   },
-  meridian: {
-    name: "Meridian",
+  lumen: {
+    name: "Lumen",
     details: "Swift, SwiftUI, macOS",
     description:
-      "My workday in one native Mac window: calendar, reminders, code reviews and what my agents are waiting on, ranked so the next thing is obvious. Free gaps in the day suggest what fits in them.",
-    alt: "Meridian: the next thing to do, a ranked list of what waits on me, and today's calendar with free slots.",
+      "My daily planner in one native Mac window: one ranked list of what waits on me from code reviews, reminders, meetings and Jira, so the next thing is obvious. Meetings that need it get a prep note, and free gaps in the day suggest what fits in them.",
+    alt: "Lumen: today as one ranked list of reviews, reminders, meeting prep notes and Jira issues, with the next meeting and the day's free slots on the right.",
+  },
+  bund: {
+    name: "Bund",
+    details: "TypeScript, TanStack Start, Postgres",
+    description:
+      "A pizza dough calculator and bake log for New York and Neapolitan. Say when you want to eat and it plans the fermentation so every step lands in your free hours. The whole recipe lives in the link.",
+    url: "https://pizza.thaudal.com",
+    alt: "Bund: four New York pizzas, with the grams of flour, water, salt, oil, sugar and yeast in large figures, and a timeline of when to do each step.",
   },
   drivetrain: {
     name: "Drivetrain",
@@ -47,7 +54,7 @@ export const projectInfo = {
     name: "Hammi",
     details: "Rust, React, PWA",
     description:
-      "A Tamagotchi-style pet hamster I built for my wife in a week. It hatches, grows up over four days and gets hungry and sleepy in real time. Gentle by design: neglect only makes it sad.",
+      "A Tamagotchi-style pet hamster I built for my wife. It hatches, grows up over four days and gets hungry and sleepy in real time, and it can visit the pets of households you are friends with. Gentle by design: neglect only makes it sad.",
     url: "https://github.com/emilthaudal/hammi",
     alt: "Hammi hatching from its egg, eating seeds and getting a cuddle.",
   },
@@ -55,18 +62,23 @@ export const projectInfo = {
     name: "Claude Code mods",
     details: "TypeScript, Claude Code hooks",
     description:
-      "My public Claude Code plugins: a live progress band for long and multi-agent runs, a readable transcript, and per-repo GitHub accounts.",
+      "My public Claude Code plugins: a readable transcript, the right GitHub account per repo, and guards that refuse commands that would print a secret or take over the screen.",
     url: "https://github.com/emilthaudal/claude-plugins",
-    alt: "A Claude Code reply drawn as styled Markdown with a code block, a table and a quote, and the live band below it timing a running command.",
+    alt: "A Claude Code reply drawn as styled Markdown with a code block, a table and a quote.",
   },
   relay: {
     name: "Relay",
     details: "Swift, iOS, HealthKit",
     description:
-      "Syncs workouts across HealthKit, Strava and Intervals.icu, deduplicating as it goes.",
+      "Copies workouts from Intervals.icu into Apple Health with their full detail, from per-second heart rate and power to the GPS route, and skips the ones Health already has.",
     url: "https://github.com/emilthaudal/Relay",
     alt: "Relay's workout list: rides, runs and a swim by month, each with a badge for whether it has synced.",
   },
+  perch: {
+    name: "Perch",
+    details: "JavaScript, Safari, Chrome, Firefox",
+    description:
+      "A browser extension for a calmer X: replies ranked by likes, no ads, and a quieter one-column layout.",
+    url: "https://github.com/emilthaudal/perch",
+  },
 } satisfies Record<string, ProjectInfo>;
-
-export const prismTuiAlt = "The same desk in the terminal UI.";

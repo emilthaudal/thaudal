@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 // The prose below is written by hand; "Lately" builds itself from GitHub and
 // the garden, and refreshes hourly with the GitHub data.
-const LAST_UPDATED = "November 2026";
+const LAST_UPDATED = "December 2026";
 const DAYS = 30;
 
 const fmt = new Intl.NumberFormat("en-GB");
@@ -179,19 +179,36 @@ export default async function NowPage() {
             a recommendation. Everything else runs under standing orders.
           </p>
           <Status>
-            Open source and in daily use. Current focus: a native Mac app next
-            to the terminal UI.
+            Open source and in daily use. Current focus: a rewrite of the
+            coordinator underneath, tested against simulated workdays.
           </Status>
         </Item>
 
-        <Item title="Meridian" details="Swift, SwiftUI, macOS">
+        <Item title="Lumen" details="Swift, SwiftUI, macOS">
           <p>
-            A native Mac app that puts my workday in one window: the calendar,
-            reminders, code reviews and what my agents are waiting on, ranked so
-            the next thing is obvious. Free gaps in the day suggest what fits in
-            them.
+            A native Mac app that is my daily planner: one ranked list of what
+            waits on me from code reviews, reminders, meetings and Jira, so the
+            next thing is obvious. Meetings that need it get a prep note, and
+            free gaps in the day suggest what fits in them.
           </p>
           <Status>In daily use since November. Private for now.</Status>
+        </Item>
+
+        <Item
+          title="Bund"
+          href="https://pizza.thaudal.com"
+          details="TypeScript, TanStack Start, Postgres"
+        >
+          <p>
+            A pizza dough calculator and bake log for New York and Neapolitan. I
+            say when I want to eat, and it plans the fermentation so every step
+            lands in my free hours, never at three in the morning. Bakes are
+            saved with photos and can be compared.
+          </p>
+          <Status>
+            New this month. The calculator is open to everyone; the bake log
+            needs an invitation.
+          </Status>
         </Item>
 
         <Item
@@ -221,15 +238,20 @@ export default async function NowPage() {
           details="Rust, React, PWA"
         >
           <p>
-            A week-long challenge: a Tamagotchi for my wife. Hammi is a pet
-            hamster that lives on her phone. It hatches from an egg, grows up
-            over four days and gets hungry, bored and sleepy in real time, with
-            push notifications when it needs something. The whole household
-            shares the same Hammi.
+            It began as a week-long challenge: a Tamagotchi for my wife. Hammi
+            is a pet hamster that lives on her phone. It hatches from an egg,
+            grows up over four days and gets hungry, bored and sleepy in real
+            time, with push notifications when it needs something. The whole
+            household shares the same Hammi.
           </p>
           <p>
             The one hard rule was that it stays gentle: neglect only makes Hammi
             sad, never sick, and it cheers up as soon as someone looks after it.
+          </p>
+          <p>
+            It has grown since. Other households can have a hamster of their
+            own, friends&apos; pets come to visit, and a grown-up pet can stay
+            home as big sibling to the next egg.
           </p>
         </Item>
 
@@ -239,9 +261,9 @@ export default async function NowPage() {
           details="Swift, iOS, HealthKit"
         >
           <p>
-            An iOS app that syncs workouts across HealthKit, Strava and
-            Intervals.icu, deduplicating as it goes so the same run isn&apos;t
-            logged three times.
+            An iPhone app that copies my workouts from Intervals.icu into Apple
+            Health with everything in them: per-second heart rate and power,
+            laps and the GPS route. It skips the ones Health already has.
           </p>
           <Status>On the back burner, but maintained.</Status>
         </Item>

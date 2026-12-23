@@ -2,16 +2,18 @@ import { Item, Section } from "@/components/section";
 import { Clip, Shot, ThemedShot, frame } from "@/components/media";
 import { PrismDemo } from "@/components/prism-demo";
 import { cn } from "@/lib/utils";
-import { projectInfo, prismTuiAlt, type ProjectInfo } from "@/data/projects";
-import prismTui from "@/assets/projects/prism-tui.webp";
-import meridianLight from "@/assets/projects/meridian-focus-light.webp";
-import meridianDark from "@/assets/projects/meridian-focus-dark.webp";
+import { projectInfo, type ProjectInfo } from "@/data/projects";
+import lumenLight from "@/assets/projects/lumen-light.webp";
+import lumenDark from "@/assets/projects/lumen-dark.webp";
+import bundLight from "@/assets/projects/bund-light.webp";
+import bundDark from "@/assets/projects/bund-dark.webp";
 import modsReadable from "@/assets/projects/mods-readable.webp";
 import relayWorkouts from "@/assets/projects/relay-workouts.webp";
 import claimsLight from "@/assets/projects/claims-case-light.webp";
 import claimsDark from "@/assets/projects/claims-case-dark.webp";
 
-const { claims, prism, meridian, drivetrain, hammi, mods, relay } = projectInfo;
+const { claims, prism, lumen, drivetrain, bund, hammi, mods, relay, perch } =
+  projectInfo;
 
 // Each project's media, sized by the class it is given: "w-full" to fill the
 // width, or "h-full" plus its own aspect ratio to fit a height.
@@ -27,14 +29,19 @@ const media = {
   prism: (className?: string) => (
     <PrismDemo alt={prism.alt} className={className} frame={frame} compact />
   ),
-  tui: (className?: string) => (
-    <Shot src={prismTui} alt={prismTuiAlt} className={className} />
-  ),
-  meridian: (className?: string) => (
+  lumen: (className?: string) => (
     <ThemedShot
-      light={meridianLight}
-      dark={meridianDark}
-      alt={meridian.alt}
+      light={lumenLight}
+      dark={lumenDark}
+      alt={lumen.alt}
+      className={className}
+    />
+  ),
+  bund: (className?: string) => (
+    <ThemedShot
+      light={bundLight}
+      dark={bundDark}
+      alt={bund.alt}
       className={className}
     />
   ),
@@ -71,11 +78,11 @@ const media = {
 };
 
 const fit = {
-  tui: "w-full",
-  meridian: "h-full aspect-[2560/1720]",
+  lumen: "h-full aspect-[2560/1720]",
   drivetrain: "h-full aspect-[2048/1280]",
+  bund: "h-full aspect-[2560/1720]",
   hammi: "h-full aspect-[780/1160]",
-  mods: "h-full aspect-[1280/1000]",
+  mods: "w-full",
   // A phone is too narrow to read at tile height, so it fills the width and
   // runs off the bottom of the tile.
   relay: "mt-[6%] w-[46%] self-start",
@@ -83,10 +90,10 @@ const fit = {
 
 // A faint tint of each project, so the fill around a picture belongs to it.
 const tint = {
-  meridian: "bg-sky-500/10",
+  lumen: "bg-sky-500/10",
   drivetrain: "bg-emerald-500/10",
+  bund: "bg-red-500/10",
   hammi: "bg-pink-400/15",
-  tui: "bg-indigo-500/10",
   mods: "bg-orange-500/10",
   relay: "bg-blue-500/10",
 };
@@ -148,7 +155,7 @@ export { media };
 export function Projects() {
   return (
     <Section id="projects" label="Projects">
-      <Item title={claims.name} href={claims.url} details={claims.details}>
+      <Item title={claims.name} details={claims.details}>
         <p>{claims.description}</p>
         <p>
           I started it on my own time in October 2026, as a weekend experiment
@@ -172,10 +179,8 @@ export function Projects() {
       <div className="breakout pt-3">
         <div className="mt-6 grid gap-x-8 gap-y-12 *:min-w-0 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <Tile className={tint.meridian}>
-              {media.meridian(fit.meridian)}
-            </Tile>
-            <Words info={meridian} />
+            <Tile className={tint.lumen}>{media.lumen(fit.lumen)}</Tile>
+            <Words info={lumen} />
           </div>
           <div>
             <Tile className={tint.drivetrain}>
@@ -188,15 +193,8 @@ export function Projects() {
             <Words info={hammi} />
           </div>
           <div>
-            <Tile className={tint.tui}>{media.tui(fit.tui)}</Tile>
-            <Words
-              info={{
-                name: "Prism in the terminal",
-                details: "Go",
-                description:
-                  "The same desk as a terminal UI, for when the Mac app is not at hand.",
-              }}
-            />
+            <Tile className={tint.bund}>{media.bund(fit.bund)}</Tile>
+            <Words info={bund} />
           </div>
           <div>
             <Tile className={tint.mods}>{media.mods(fit.mods)}</Tile>
@@ -208,6 +206,9 @@ export function Projects() {
           </div>
         </div>
       </div>
+      <Item title={perch.name} href={perch.url} details={perch.details}>
+        <p>{perch.description}</p>
+      </Item>
     </Section>
   );
 }

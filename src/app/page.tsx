@@ -32,7 +32,7 @@ const agenticWork = [
   {
     title: "Open-source Claude Code mods.",
     description:
-      "A live progress band for long and multi-agent runs, a readable transcript, and the right GitHub account per repo.",
+      "A readable transcript, the right GitHub account per repo, and guards that refuse a risky command and say what to run instead.",
   },
 ];
 
