@@ -1,3 +1,5 @@
+import savedWork from "@/data/work-activity.json";
+
 const GRAPHQL_URL = "https://api.github.com/graphql";
 
 const CONTRIBUTION_QUERY = `
@@ -28,7 +30,7 @@ export type ActivityResponse = {
   total: number;
 };
 
-async function fetchContributions(
+export async function fetchContributions(
   login: string,
   token: string,
   from: string,
@@ -74,11 +76,25 @@ async function fetchContributions(
   );
 }
 
+// The work account's daily counts, saved by `bun run work-activity` so they
+// outlive access to it. Each day takes the higher of saved and live, because
+// GitHub can also stop counting private work once the account leaves the org.
+export function withSaved(
+  live: ContributionDay[][],
+  saved: Record<string, number> = savedWork,
+): ContributionDay[][] {
+  const counts = new Map(Object.entries(saved));
+  for (const day of live.flat()) {
+    counts.set(day.date, Math.max(day.count, counts.get(day.date) ?? 0));
+  }
+  return [Array.from(counts, ([date, count]) => ({ date, count }))];
+}
+
 function mergeWeeks(
+  base: ContributionDay[][],
   a: ContributionDay[][],
   b: ContributionDay[][],
 ): ContributionDay[][] {
-  // Use the longer array as base and merge counts by date
   const map = new Map<string, number>();
 
   for (const weeks of [a, b]) {
@@ -89,8 +105,6 @@ function mergeWeeks(
     }
   }
 
-  // Reconstruct using structure of array a (or b if a is empty)
-  const base = a.length > 0 ? a : b;
   return base.map((week) =>
     week.map((day) => ({
       date: day.date,
@@ -168,8 +182,10 @@ export async function getGithubActivity(): Promise<ActivityResponse | null> {
     return null;
   }
 
+  // On the hour, because the times are part of the fetch cache's key.
   const to = new Date();
-  const from = new Date();
+  to.setMinutes(0, 0, 0);
+  const from = new Date(to);
   from.setFullYear(from.getFullYear() - 1);
 
   const fromISO = from.toISOString();
@@ -181,11 +197,20 @@ export async function getGithubActivity(): Promise<ActivityResponse | null> {
         ? fetchContributions("emilthaudal", personalToken, fromISO, toISO)
         : Promise.resolve([]),
       workToken
-        ? fetchContributions("emilthaudalwg", workToken, fromISO, toISO)
+        ? fetchContributions("emilthaudalwg", workToken, fromISO, toISO).catch(
+            (err) => {
+              console.error("Work activity fetch failed, using saved:", err);
+              return [];
+            },
+          )
         : Promise.resolve([]),
     ]);
 
-    const weeks = mergeWeeks(personalWeeks, workWeeks);
+    // The live calendar sets which days the grid shows; the saved work days go
+    // back further.
+    const base = personalWeeks.length > 0 ? personalWeeks : workWeeks;
+    if (base.length === 0) return null;
+    const weeks = mergeWeeks(base, personalWeeks, withSaved(workWeeks));
     const total = weeks.flat().reduce((sum, day) => sum + day.count, 0);
 
     return { weeks, total };
