@@ -70,9 +70,9 @@ export const projectInfo = {
     name: "Relay",
     details: "Swift, iOS, HealthKit",
     description:
-      "Copies workouts from Intervals.icu into Apple Health with their full detail, from per-second heart rate and power to the GPS route, and skips the ones Health already has.",
+      "Copies workouts from Intervals.icu into Apple Health with their full detail, from per-second heart rate and power to the GPS route, and skips the ones Health already has. One sentence says whether everything arrived, and every workout shows the shape of its effort.",
     url: "https://github.com/emilthaudal/Relay",
-    alt: "Relay's workout list: rides, runs and a swim by month, each with a badge for whether it has synced.",
+    alt: "Relay's home screen: a sentence saying everything is in Apple Health above a violet line between two circles, then December's rides and runs with the month's distance and a small power or heart rate curve for each.",
   },
   perch: {
     name: "Perch",

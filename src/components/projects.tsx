@@ -8,7 +8,8 @@ import lumenDark from "@/assets/projects/lumen-dark.webp";
 import bundLight from "@/assets/projects/bund-light.webp";
 import bundDark from "@/assets/projects/bund-dark.webp";
 import modsReadable from "@/assets/projects/mods-readable.webp";
-import relayWorkouts from "@/assets/projects/relay-workouts.webp";
+import relayLight from "@/assets/projects/relay-home-light.webp";
+import relayDark from "@/assets/projects/relay-home-dark.webp";
 import claimsLight from "@/assets/projects/claims-case-light.webp";
 import claimsDark from "@/assets/projects/claims-case-dark.webp";
 
@@ -63,7 +64,12 @@ const media = {
     <Shot src={modsReadable} alt={mods.alt} className={className} />
   ),
   relay: (className?: string) => (
-    <Shot src={relayWorkouts} alt={relay.alt} className={className} />
+    <ThemedShot
+      light={relayLight}
+      dark={relayDark}
+      alt={relay.alt}
+      className={className}
+    />
   ),
   hammi: (className?: string) => (
     <Clip
@@ -95,7 +101,7 @@ const tint = {
   bund: "bg-red-500/10",
   hammi: "bg-pink-400/15",
   mods: "bg-orange-500/10",
-  relay: "bg-blue-500/10",
+  relay: "bg-violet-500/10",
 };
 
 // A project as a small card: title line, then the description in grey.

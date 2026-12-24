@@ -265,7 +265,7 @@ export default async function NowPage() {
             Health with everything in them: per-second heart rate and power,
             laps and the GPS route. It skips the ones Health already has.
           </p>
-          <Status>On the back burner, but maintained.</Status>
+          <Status>Redesigned in December.</Status>
         </Item>
       </Section>
     </Shell>
