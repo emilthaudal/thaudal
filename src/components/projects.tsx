@@ -50,10 +50,6 @@ const media = {
     <Clip
       src="/projects/drivetrain.mp4"
       poster="/projects/drivetrain-poster.webp"
-      dark={{
-        src: "/projects/drivetrain-dark.mp4",
-        poster: "/projects/drivetrain-dark-poster.webp",
-      }}
       alt={drivetrain.alt}
       width={2048}
       height={1280}
@@ -97,7 +93,7 @@ const fit = {
 // A faint tint of each project, so the fill around a picture belongs to it.
 const tint = {
   lumen: "bg-sky-500/10",
-  drivetrain: "bg-emerald-500/10",
+  drivetrain: "bg-[#c23a17]/10",
   bund: "bg-red-500/10",
   hammi: "bg-pink-400/15",
   mods: "bg-orange-500/10",

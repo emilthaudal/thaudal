@@ -46,9 +46,9 @@ export const projectInfo = {
     name: "Drivetrain",
     details: "Rust, Next.js, Railway",
     description:
-      "Bicycle component wear tracker. Imports rides from Intervals.icu, adjusts wear for the weather, and warns before a part is worn out.",
+      "Tells you what your bike needs next. It reads rides from Intervals.icu, counts climbing, terrain and rain towards wear, and puts every job on one line by how soon it is due.",
     url: "https://drivetrain.thaudal.com",
-    alt: "Drivetrain's dashboard with upcoming maintenance, then the gravel bike's component wear, where the chain is close to its limit.",
+    alt: "Drivetrain's Today page: a sentence saying to lube the gravel bike's chain within 62 km, above a line with every job placed by how soon it is due. Logging the lube moves the chain down the line.",
   },
   hammi: {
     name: "Hammi",
