@@ -9,7 +9,8 @@
     "lint": "bun lint",
     "fmt": "bun fmt",
     "check": "bun check",
-    "garden": "bun scripts/garden-sync.ts"
+    "garden": "bun scripts/garden-sync.ts",
+    "work-activity": "bun scripts/work-activity.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
