@@ -115,37 +115,41 @@ function Viewer({
   onClose: () => void;
   onStep: (delta: number) => void;
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchX = useRef<number | null>(null);
   const item = viewerItems[index];
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     closeRef.current?.focus();
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = overflow;
+      dialog?.close();
       previous?.focus();
     };
   }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowLeft") onStep(-1);
+      if (e.key === "ArrowLeft") onStep(-1);
       else if (e.key === "ArrowRight") onStep(1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, onStep]);
+  }, [onStep]);
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       className={s.viewer}
-      role="dialog"
-      aria-modal="true"
       aria-label="Screenshot viewer"
+      // Escape.
+      onCancel={onClose}
       onTouchStart={(e) => {
         touchX.current = e.touches[0].clientX;
       }}
@@ -197,9 +201,17 @@ function Viewer({
         <strong>{item.title}</strong>
         <span>{item.meta}</span>
       </div>
-    </div>
+    </dialog>
   );
 }
+
+// How full a level's bar is, in percent.
+const fill = (lvl: number) =>
+  lvl === levelTrack.from
+    ? levelTrack.fromPct
+    : lvl === levelTrack.to
+      ? levelTrack.toPct
+      : 100;
 
 export function Journal({ fontClassName }: { fontClassName: string }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -216,13 +228,6 @@ export function Journal({ fontClassName }: { fontClassName: string }) {
     { length: levelTrack.to - levelTrack.from + 1 },
     (_, i) => levelTrack.from + i,
   );
-  const fill = (lvl: number) =>
-    lvl === levelTrack.from
-      ? levelTrack.fromPct
-      : lvl === levelTrack.to
-        ? levelTrack.toPct
-        : 100;
-
   return (
     <div className={`${s.root} ${fontClassName}`}>
       <div className={s.topbar}>
