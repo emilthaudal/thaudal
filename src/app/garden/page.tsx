@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GardenSearch } from "@/components/garden-search";
-import { Hero, Section, Shell, textLink } from "@/components/section";
+import { Hero, Section, textLink } from "@/components/section";
+import { Shell } from "@/components/shell";
 import { formatDate, getNotes } from "@/lib/garden";
 
 export const metadata: Metadata = {

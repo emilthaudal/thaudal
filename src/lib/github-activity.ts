@@ -155,6 +155,8 @@ export async function getRecentRepos(days = 30): Promise<RecentRepo[]> {
           !r.fork &&
           !r.archived &&
           !r.private &&
+          // The profile README repo isn't a project.
+          r.name !== "emilthaudal" &&
           Date.parse(r.pushed_at) >= since,
       )
       .slice(0, 5)

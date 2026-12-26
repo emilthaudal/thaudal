@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Hero,
-  Item,
-  Muted,
-  Section,
-  Shell,
-  textLink,
-} from "@/components/section";
+import { Hero, Item, Muted, Section, textLink } from "@/components/section";
+import { Shell } from "@/components/shell";
 import { formatDate, getNotes } from "@/lib/garden";
 import {
   type ActivityResponse,
@@ -81,9 +75,7 @@ export default async function NowPage() {
         >
           nownownow.com
         </Link>
-        ; the idea is to keep this honest and up to date. The first section
-        keeps itself current from GitHub and my published notes; I last updated
-        the rest in {LAST_UPDATED}.
+        . Lately updates itself; I last updated the rest in {LAST_UPDATED}.
       </p>
 
       <Section label="Lately" className="mt-16">
@@ -119,8 +111,8 @@ export default async function NowPage() {
         )}
       </Section>
 
-      <Section label="Notes">
-        {notes.length ? (
+      {notes.length > 0 && (
+        <Section label="Notes">
           <ul className="space-y-2">
             {notes.slice(0, 3).map((n) => (
               <li key={n.slug}>
@@ -131,16 +123,8 @@ export default async function NowPage() {
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="text-muted-foreground">
-            Nothing published in the{" "}
-            <Link href="/garden" className={textLink}>
-              garden
-            </Link>{" "}
-            yet.
-          </p>
-        )}
-      </Section>
+        </Section>
+      )}
 
       <Section label="Work">
         <Item title="Whiteaway, tech lead" details="2024 – now">

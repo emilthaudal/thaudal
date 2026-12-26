@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Section, Shell, textLink } from "@/components/section";
+import { Section, textLink } from "@/components/section";
+import { Shell } from "@/components/shell";
 import { formatDate, getNote, getNotes } from "@/lib/garden";
 
 // Only the notes that exist at build time; anything else is a 404.

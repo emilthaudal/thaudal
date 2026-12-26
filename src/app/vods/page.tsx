@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Hero, Shell } from "@/components/section";
+import { Hero } from "@/components/section";
+import { Shell } from "@/components/shell";
 import { VodTracker, type Schedule } from "@/components/vod-tracker";
 import schedule from "@/data/worlds-2026.json";
 

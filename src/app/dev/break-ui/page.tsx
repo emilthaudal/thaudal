@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ActivityGrid } from "@/components/github-activity";
-import { Section, Shell } from "@/components/section";
+import { Section } from "@/components/section";
+import { Shell } from "@/components/shell";
 import { VodTracker, type Schedule } from "@/components/vod-tracker";
 import schedule from "@/data/worlds-2026.json";
 import * as f from "@/data/worst-case";

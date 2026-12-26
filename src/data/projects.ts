@@ -36,7 +36,7 @@ export const projectInfo = {
   },
   bund: {
     name: "Bund",
-    details: "TypeScript, TanStack Start, Postgres",
+    details: "TypeScript, Postgres",
     description:
       "A pizza dough calculator and bake log for New York and Neapolitan. Say when you want to eat and it plans the fermentation so every step lands in your free hours. The whole recipe lives in the link.",
     url: "https://pizza.thaudal.com",
@@ -60,7 +60,7 @@ export const projectInfo = {
   },
   mods: {
     name: "Claude Code mods",
-    details: "TypeScript, Claude Code hooks",
+    details: "TypeScript",
     description:
       "My public Claude Code plugins: a readable transcript, the right GitHub account per repo, and guards that refuse commands that would print a secret or take over the screen.",
     url: "https://github.com/emilthaudal/claude-plugins",

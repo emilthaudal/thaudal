@@ -161,10 +161,10 @@ export function Projects() {
         <p>{claims.description}</p>
         <p>
           I started it on my own time in October 2026, as a weekend experiment
-          while we were setting up a SaaS for claims. After one weekend, about
-          14 hours of work, most of the product existed, and Whiteaway chose it
-          instead. It is now the group's own claims platform, running on our
-          AWS. Agents wrote every line; I reviewed evidence, not code.
+          while we were setting up a SaaS for claims. After that weekend most of
+          the product existed, and Whiteaway chose it instead. It is now the
+          group's own claims platform, running on our AWS. I reviewed evidence,
+          not code.
         </p>
       </Item>
       <dl className="grid grid-cols-2 gap-x-10 gap-y-5 sm:grid-cols-4">

@@ -1,24 +1,14 @@
 import Link from "next/link";
 import { ActivityGrid } from "@/components/github-activity";
-import {
-  Item,
-  Muted,
-  Section,
-  Shell,
-  Steps,
-  textLink,
-} from "@/components/section";
+import { Item, Muted, Section, textLink } from "@/components/section";
+import { Shell } from "@/components/shell";
 import { getGithubActivity } from "@/lib/github-activity";
 import { Projects, media } from "@/components/projects";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
+// Prism and the Claude Code mods are left to Projects.
 const agenticWork = [
-  {
-    title: "Prism.",
-    description:
-      "A desk for running many Claude Code sessions at once. I talk to one agent; it starts the others, watches them, and brings me only the decisions that are mine.",
-  },
   {
     title: "From epic to green PRs.",
     description:
@@ -28,11 +18,6 @@ const agenticWork = [
     title: "Guardrails and evidence.",
     description:
       "A guard hook on risky git and cloud commands, proof before anything is called done, and an LLM-graded eval suite that every skill change has to pass.",
-  },
-  {
-    title: "Open-source Claude Code mods.",
-    description:
-      "A readable transcript, the right GitHub account per repo, and guards that refuse a risky command and say what to run instead.",
   },
 ];
 
@@ -180,32 +165,18 @@ export default async function Home() {
         </div>
       </div>
 
-      <div className="mt-20 space-y-5">
+      <Section id="agentic" label="How I work with agents">
         <p>
-          I&apos;m a tech lead at Whiteaway in Denmark, building event-driven
-          backend services with several small teams.
+          I scope the work, agents implement it, and I spend my time on review
+          and on the harness that makes their output safe to merge. Agents are
+          only as good as the task they&apos;re given and the checks around
+          them, so most of what I build is that layer.
         </p>
-        <p>
-          I work agent-first. I scope the work, agents implement it, and I spend
-          my time on review and on the harness that makes their output safe to
-          merge.
-        </p>
-        <p>
-          Agents are only as good as the task they&apos;re given and the checks
-          around them. So most of what I build is that layer: dependency-aware
-          task breakdown, isolated worktrees, independent review, guardrails on
-          dangerous commands, and evidence before anything is called done.
-        </p>
-      </div>
-
-      <Section id="agentic" label="What I've built for agents">
-        <Steps
-          items={agenticWork.map((item) => (
-            <>
-              {item.title} <Muted>{item.description}</Muted>
-            </>
-          ))}
-        />
+        {agenticWork.map((item) => (
+          <p key={item.title}>
+            {item.title} <Muted>{item.description}</Muted>
+          </p>
+        ))}
       </Section>
 
       <Projects />
@@ -263,10 +234,6 @@ export default async function Home() {
             className={textLink}
           >
             GitHub
-          </Link>
-          . What I&apos;m focused on right now is on my{" "}
-          <Link href="/now" className={textLink}>
-            now page
           </Link>
           .
         </p>
